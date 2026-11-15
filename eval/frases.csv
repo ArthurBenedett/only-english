@@ -1,0 +1,81 @@
+id,nivel,frase,tem_erro,trecho_errado,esperado,tipo,na_lista
+f01,intermediário,when i was young i am playing soccer every day,sim,am playing,when i was young i played soccer every day,tempo verbal,nao
+f02,iniciante,my mother is teacher at a small school,sim,is teacher,my mother is a teacher at a small school,artigo,sim
+f03,intermediário,i bought three books in the library near my house,sim,in the library,i bought three books in the bookstore near my house | i bought three books at the bookstore near my house,falso cognato,nao
+f04,intermediário,i would like to travel to canada next year if i save enough money,nao,,,correta,nao
+f05,intermediário,i have a meeting in friday morning,sim,in friday morning,i have a meeting on friday morning,preposição,sim
+f06,intermediário,i pretend to buy a new car next month,sim,pretend to buy,i plan to buy a new car next month | i intend to buy a new car next month,falso cognato,sim
+f07,avançado,we discussed about the new project yesterday,sim,discussed about,we discussed the new project yesterday,preposição,nao
+f08,avançado,i need to resume this long article for my class,sim,resume this long article,i need to summarize this long article for my class | i need to sum up this long article for my class,falso cognato,nao
+f09,iniciante,my brother has ten years,sim,has ten years,my brother is ten years old,tradução literal,sim
+f10,intermediário,it depends of the weather tomorrow,sim,depends of,it depends on the weather tomorrow,preposição,sim
+f11,iniciante,i like to listen music when i study,sim,listen music,i like to listen to music when i study,preposição,sim
+f12,intermediário,when i was a child i used to play soccer every afternoon,nao,,,correta,nao
+f13,avançado,i am totally agree with that proposal,sim,am totally agree,i totally agree with that proposal,tradução literal,sim
+f14,intermediário,if i will have time tomorrow i will call you,sim,will have,if i have time tomorrow i will call you,tempo verbal,nao
+f15,intermediário,i make my homework every night after dinner,sim,make my homework,i do my homework every night after dinner,tradução literal,nao
+f16,iniciante,i have two sister and one brother,sim,two sister,i have two sisters and one brother,plural,nao
+f17,iniciante,i am agree with my teacher,sim,am agree,i agree with my teacher,tradução literal,sim
+f18,iniciante,my favorite color is blue and my cat is white,nao,,,correta,nao
+f19,iniciante,after work i go to home by bus,sim,go to home,after work i go home by bus,preposição,sim
+f20,avançado,despite the delay we managed to finish the report before the deadline,nao,,,correta,nao
+f21,iniciante,i have a doubt about this word,sim,have a doubt,i have a question about this word,tradução literal,sim
+f22,iniciante,i didn't went to school yesterday,sim,didn't went,i didn't go to school yesterday,tempo verbal,nao
+f23,iniciante,the people at my school is very kind,sim,people at my school is,the people at my school are very kind,concordância,sim
+f24,intermediário,he have a lot of friends in this city,sim,he have,he has a lot of friends in this city,concordância,sim
+f25,iniciante,she speaks very well english,sim,very well english,she speaks english very well,ordem das palavras,sim
+f26,intermediário,the children plays in the garden every afternoon,sim,children plays,the children play in the garden every afternoon,concordância,nao
+f27,intermediário,i go to university by the bus,sim,by the bus,i go to university by bus,artigo,nao
+f28,avançado,the more i practice the more confident i become,nao,,,correta,nao
+f29,iniciante,i love very much this song,sim,love very much this song,i love this song very much,ordem das palavras,sim
+f30,iniciante,i want to be engineer like my father,sim,be engineer,i want to be an engineer like my father,artigo,sim
+f31,iniciante,is raining and i don't have an umbrella,sim,is raining,it is raining and i don't have an umbrella | it's raining and i don't have an umbrella,tradução literal,sim
+f32,iniciante,my birthday is in december twelfth,sim,in december twelfth,my birthday is on december twelfth,preposição,sim
+f33,intermediário,my sister is a teacher and my brother is an engineer,nao,,,correta,sim
+f34,intermediário,there is many people waiting outside,sim,there is many people,there are many people waiting outside,concordância,nao
+f35,iniciante,i am twenty years old and i live in recife,nao,,,correta,sim
+f36,intermediário,i like the football more than the basketball,sim,the football more than the basketball,i like football more than basketball,artigo,nao
+f37,avançado,i will assist the conference on saturday,sim,assist the conference,i will attend the conference on saturday | i will go to the conference on saturday,falso cognato,nao
+f38,intermediário,i live in this city since 2015,sim,live in this city since,i have lived in this city since 2015,tempo verbal,sim
+f39,iniciante,people are very friendly in my neighborhood,nao,,,correta,sim
+f40,iniciante,yesterday i went to the market and bought some fruit,nao,,,correta,sim
+f41,intermediário,i am very exciting about the trip,sim,very exciting,i am very excited about the trip,vocabulário,nao
+f42,intermediário,i agree with you about the new schedule,nao,,,correta,sim
+f43,intermediário,he is a person very nice,sim,a person very nice,he is a very nice person,ordem das palavras,nao
+f44,intermediário,we need more furnitures for the new apartment,sim,furnitures,we need more furniture for the new apartment,plural,nao
+f45,intermediário,she is married with a doctor,sim,married with,she is married to a doctor,preposição,nao
+f46,intermediário,i invited all my parents to my wedding,sim,all my parents,i invited all my relatives to my wedding | i invited all my family to my wedding,falso cognato,nao
+f47,intermediário,i lost the last bus and i walked home,sim,lost the last bus,i missed the last bus and i walked home,tradução literal,sim
+f48,avançado,we are friends since we were children,sim,are friends since,we have been friends since we were children,tempo verbal,sim
+f49,iniciante,my brother have two cats,sim,brother have,my brother has two cats,concordância,sim
+f50,avançado,i am waiting for you since one hour,sim,am waiting for you since one hour,i have been waiting for you for one hour | i have been waiting for you for an hour,tempo verbal,sim
+f51,intermediário,the film was very bored and i fell asleep,sim,very bored,the film was very boring and i fell asleep,vocabulário,nao
+f52,avançado,she suggested that we postpone the meeting until next week,nao,,,correta,nao
+f53,intermediário,i have been living here for three years,nao,,,correta,sim
+f54,iniciante,she is looking the menu at the restaurant,sim,looking the menu,she is looking at the menu at the restaurant,preposição,sim
+f55,iniciante,he don't speak english very well,sim,he don't speak,he doesn't speak english very well,concordância,sim
+f56,intermediário,he told me that he had never been to brazil before,nao,,,correta,nao
+f57,intermediário,i am working here for three years,sim,am working,i have been working here for three years,tempo verbal,sim
+f58,intermediário,i have thirty years and i work in a bank,sim,have thirty years,i am thirty years old and i work in a bank,tradução literal,sim
+f59,iniciante,she doesn't like coffee but she loves tea,nao,,,correta,sim
+f60,intermediário,my sister pretends to study medicine next year,sim,pretends to study,my sister plans to study medicine next year | my sister intends to study medicine next year,falso cognato,sim
+f61,iniciante,please say me the truth,sim,say me the truth,please tell me the truth,vocabulário,nao
+f62,iniciante,i go home at six and then i cook dinner,nao,,,correta,sim
+f63,intermediário,it depends on the weather and on my mood,nao,,,correta,sim
+f64,iniciante,she don't like coffee in the morning,sim,she don't like,she doesn't like coffee in the morning,concordância,sim
+f65,iniciante,yesterday i go to the park with my dog,sim,go,yesterday i went to the park with my dog,tempo verbal,sim
+f66,intermediário,is very cold today in my city,sim,is very cold today,it is very cold today in my city | it's very cold today in my city,tradução literal,sim
+f67,iniciante,we have english class on tuesday and thursday,nao,,,correta,sim
+f68,avançado,he gave me many advices about my career,sim,many advices,he gave me a lot of advice about my career | he gave me some advice about my career | he gave me much advice about my career,plural,sim
+f69,intermediário,i need more informations about the course,sim,informations,i need more information about the course,plural,sim
+f70,iniciante,last night i watch a movie with my sister,sim,watch,last night i watched a movie with my sister,tempo verbal,sim
+f71,iniciante,my sister is nurse in a big hospital,sim,is nurse,my sister is a nurse in a big hospital,artigo,sim
+f72,intermediário,always i drink coffee in the morning,sim,always i drink,i always drink coffee in the morning,ordem das palavras,nao
+f73,intermediário,if i have time tomorrow i will call you,nao,,,correta,nao
+f74,intermediário,the people at this restaurant is very rude,sim,people at this restaurant is,the people at this restaurant are very rude,concordância,sim
+f75,iniciante,i did a mistake in the test yesterday,sim,did a mistake,i made a mistake in the test yesterday,vocabulário,nao
+f76,intermediário,i missed the last train and i took a taxi,nao,,,correta,sim
+f77,avançado,in japan the costume of taking off your shoes is normal,sim,costume,in japan the custom of taking off your shoes is normal,falso cognato,nao
+f78,iniciante,where you live now,sim,where you live,where do you live now,ordem das palavras,nao
+f79,avançado,i actually enjoyed the movie more than i expected,nao,,,correta,sim
+f80,iniciante,please look the board and copy the sentences,sim,look the board,please look at the board and copy the sentences,preposição,sim

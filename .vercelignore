@@ -1,0 +1,11 @@
+# O que NÃO deve ser enviado para a Vercel
+.env
+.env.*
+dev/
+eval/
+_arquivo/
+iniciar.bat
+*.log
+.claude/
+
+prints-etapa4/

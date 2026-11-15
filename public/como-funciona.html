@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/js/theme-init.js"></script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#38b6ff">
+<meta name="description" content="Como o coach do Only English! funciona: do microfone à correção, as regras pedagógicas e os resultados da avaliação.">
+<title>Como o coach funciona · Only English!</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/party.css">
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/about.css">
+</head>
+<body class="about-page">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<div class="topstack">
+  <header class="pbar">
+    <a class="home" href="/" aria-label="Only English!, página inicial"><span class="logo"><img src="/img/logo.png" alt="" width="751" height="446"></span></a>
+    <div class="pbar-tools">
+      <a class="btn btn-sm" href="/">Voltar ao coach</a>
+    </div>
+  </header>
+</div>
+
+<div id="support-banner" class="banner support-banner" data-needs="recognition" role="alert" hidden>
+  <b>Este navegador não entende a sua voz.</b> Para falar em inglês no Only English!, abra o site no <b>Google Chrome</b> (no computador ou no Android). Enquanto isso, você pode digitar.
+</div>
+
+<main id="main" class="about" tabindex="-1">
+
+  <header class="about-hero">
+    <h1>Como o coach funciona</h1>
+    <p class="lede">O Only English! é um coach de conversação em inglês por voz. Aqui está o caminho de uma frase sua, do microfone até a correção, as regras que o coach segue e como eu medi se isso funciona.</p>
+  </header>
+
+  <section aria-labelledby="fluxo-title">
+    <h2 id="fluxo-title">O caminho de uma frase</h2>
+    <ol class="flow">
+      <li>
+        <span class="flow-ico" aria-hidden="true">🎤</span>
+        <div><h3>1. Você fala</h3><p>Em inglês, no microfone. Se preferir, digite.</p></div>
+      </li>
+      <li>
+        <span class="flow-ico" aria-hidden="true">📝</span>
+        <div><h3>2. O navegador transcreve</h3><p>O Chrome transforma a sua voz em texto (Web Speech API). Por isso o áudio passa pelo Google. O Only English! não guarda o que você fala nem escreve.</p></div>
+      </li>
+      <li>
+        <span class="flow-ico" aria-hidden="true">🧠</span>
+        <div><h3>3. O coach especializado responde</h3><p>O texto vai para o servidor do site, que monta as instruções (o prompt) do seu nível e chama um modelo de IA (gpt-oss-120b, pela Groq). A chave da Groq fica só no servidor, nunca no navegador.</p></div>
+      </li>
+      <li>
+        <span class="flow-ico" aria-hidden="true">✅</span>
+        <div><h3>4. Você recebe a correção</h3><p>A IA responde em JSON: a próxima pergunta, até 2 correções e a tradução. O servidor confere tudo antes de mostrar na tela.</p></div>
+      </li>
+    </ol>
+    <p class="about-note"><b>Especializado, não treinado:</b> o modelo é o mesmo de qualquer um. O que eu fiz foi configurá-lo com prompts por nível, regras pedagógicas e exemplos de erros típicos de brasileiros.</p>
+  </section>
+
+  <section aria-labelledby="regras-title">
+    <h2 id="regras-title">As regras do coach</h2>
+    <ul class="rules">
+      <li><b>No máximo 2 correções</b> por resposta, as mais importantes. Corrigir tudo de uma vez desanima.</li>
+      <li><b>Iniciante:</b> explicação curta em português.</li>
+      <li><b>Intermediário:</b> explicação em inglês simples, com uma tradução curta em português.</li>
+      <li><b>Avançado:</b> tudo em inglês.</li>
+      <li><b>Sempre uma pergunta</b> no fim, para você continuar falando.</li>
+      <li><b>Não corrige o que está certo.</b></li>
+    </ul>
+    <h3>Foco nos erros de quem fala português</h3>
+    <p>O prompt traz uma lista dos erros mais comuns de brasileiros em inglês, para o coach procurar primeiro por eles:</p>
+    <ul class="chips" aria-label="Exemplos de erros típicos">
+      <li>I have 20 years</li>
+      <li>people is</li>
+      <li>I’m agree</li>
+      <li>make a question</li>
+      <li>explain me</li>
+      <li>since 3 years</li>
+      <li>I went in the party</li>
+      <li>pretend / actually / push</li>
+      <li>Is raining</li>
+      <li>two differents books</li>
+    </ul>
+    <h3>O servidor não confia cegamente na IA</h3>
+    <p>Uma correção só aparece se o trecho “errado” realmente estiver no que você disse, se ela mudar mais do que maiúscula ou pontuação, e se não passar de 2 por resposta. Se a IA devolver algo fora do formato, a tela não quebra: você recebe só a resposta.</p>
+  </section>
+
+  <section aria-labelledby="aval-title" id="avaliacao">
+    <h2 id="aval-title">Medi se funciona</h2>
+    <p>Testei o coach com <b data-aval="total">80</b> frases em estilo de fala: <b data-aval="comErro">60</b> com um erro típico de brasileiro e <b data-aval="corretas">20</b> já corretas (para medir alarme falso). Comparei o <b>prompt especializado</b> com um <b>prompt genérico</b> (“você é professor de inglês, corrija o aluno”) em dois modelos da Groq. Todas no nível intermediário e com temperatura 0, para o resultado ser repetível.</p>
+
+    <div class="eval-wrap" id="eval-table" aria-live="polite">
+      <p class="eval-loading">Carregando a tabela…</p>
+    </div>
+    <noscript><p class="about-note">A tabela precisa de JavaScript. Os números completos estão em <code>eval/resultados.md</code> no GitHub.</p></noscript>
+    <p class="eval-meta" id="eval-meta"></p>
+
+    <h3>Como ler esses números</h3>
+    <ul class="reading">
+      <li><b>No modelo do site (gpt-oss-120b), o especializado e o genérico detectam quase o mesmo número de erros.</b> Com 60 frases, essa diferença é pequena demais para dizer que um é melhor que o outro.</li>
+      <li><b>Onde o especializado ajuda:</b> a resposta vem mais confiável (o servidor descarta bem menos correções inválidas) e a explicação segue o estilo de cada nível.</li>
+      <li>No modelo menor (gpt-oss-20b), o prompt especializado detecta <b>menos</b> erros que o genérico.</li>
+    </ul>
+    <p class="about-note"><b>Limites:</b> as frases foram escritas com ajuda de uma IA e revisadas por mim; foi uma execução por configuração; e o teste usa texto, então não mede o reconhecimento de voz do Chrome. “Correção certa” é um mínimo: só conta as alternativas que eu anotei. A tabela completa, as frases e o código da avaliação estão no <a href="https://github.com/ArthurBenedett/only-english" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </section>
+
+  <section aria-labelledby="limites-title">
+    <h2 id="limites-title">Limites e privacidade</h2>
+    <ul class="rules">
+      <li><b>Voz só no Chrome</b> (e navegadores parecidos, como o Edge). Em outros, dá para digitar.</li>
+      <li><b>Limite de uso:</b> o site usa o plano grátis da Groq, que tem um teto por minuto e por dia. Se o teto for atingido, o site avisa e volta depois.</li>
+      <li><b>Privacidade:</b> o texto vai para a IA (Groq) para gerar a resposta; o áudio é transcrito pelo Chrome (Google). Não diga dados pessoais.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>Feito por <b>Arthur Benedetti</b></span>
+  <a href="https://github.com/ArthurBenedett" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a href="https://linkedin.com/in/arthurbenedetti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a href="/como-funciona.html" aria-current="page">Como o coach funciona</a>
+</footer>
+
+<script src="/js/support.js"></script>
+<script src="/js/about.js"></script>
+</body>
+</html>

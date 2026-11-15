@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<script src="/js/theme-init.js"></script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#38b6ff">
+<meta name="description" content="Entre na sala da sua aula e converse em inglês com a turma.">
+<title>Sala · Only English!</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/party.css">
+<link rel="stylesheet" href="/css/brand.css">
+</head>
+<body class="app">
+<a class="skip" href="#main">Ir para a sala</a>
+
+<div class="topstack">
+  <header class="pbar">
+    <a class="home" href="/" aria-label="Only English!, página inicial"><span class="logo"><img src="/img/logo.png" alt="" width="751" height="446"></span></a>
+    <span class="pbar-code" id="code-badge" hidden></span>
+    <div class="pbar-tools">
+      <button class="tool-btn" id="style" type="button"></button>
+      <button class="icon-btn" id="mode" type="button" aria-pressed="false" aria-label="Ativar modo escuro">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+      </button>
+      <button class="icon-btn" id="settings-btn" type="button" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="support-banner" class="banner support-banner" data-needs="recognition" role="alert" hidden>
+    <b>Este navegador não entende a sua voz.</b> Para falar nas aulas, abra o Only English! no <b>Google Chrome</b> (no computador ou no Android). Você ainda pode escrever as respostas.
+  </div>
+
+  <!-- de quem é a vez (só durante a aula) -->
+  <div class="turnbar" id="turnbar" data-mine="false" hidden>
+    <span id="turn-avatar"></span>
+    <div class="who">
+      <span class="small" id="turn-small"></span>
+      <p class="whose" id="whose"></p>
+    </div>
+    <div id="ring-slot"></div>
+  </div>
+</div>
+
+<div class="stage">
+  <main id="main" class="chat" tabindex="-1">
+
+    <!-- 1. entrar -->
+    <section class="panel" data-screen="join" aria-labelledby="join-title">
+      <h2 id="join-title">Entrar na sala</h2>
+      <p class="lede">Digite o código que o professor mostrou na tela e escolha um apelido.</p>
+      <form class="contents" id="join-form" novalidate>
+        <div class="pfield">
+          <label for="code">Código da sala</label>
+          <input class="pinput code-input" id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="•••••" required>
+        </div>
+        <div class="pfield">
+          <label for="name">Seu apelido</label>
+          <input class="pinput" id="name" maxlength="20" autocomplete="off" placeholder="Como a turma vai te chamar" required>
+          <p class="hint">Use um apelido, não o nome completo. Ele aparece para o professor e para a turma.</p>
+        </div>
+        <p class="form-error" id="join-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-big" id="join-btn" type="submit">Entrar</button>
+      </form>
+      <p class="privacy-line">Privacidade: o Chrome transcreve o seu áudio (ele vai para o Google) e o texto vai para a IA. A turma vê o texto do que você fala; só você e o professor veem as correções. Quando a aula acaba, a sala é apagada. Não diga dados pessoais.</p>
+    </section>
+
+    <!-- 2. esperando começar -->
+    <section class="panel" data-screen="wait" aria-labelledby="wait-title" hidden>
+      <h2 id="wait-title">Você está dentro!</h2>
+      <span class="bubi-slot" data-bubi="listen"></span>
+      <p class="lede" id="wait-lede">Esperando o professor começar a aula…</p>
+      <div id="scene-wait" hidden></div>
+      <ul class="crew" id="crew-wait" aria-label="Quem está na sala"></ul>
+      <p class="hint">Deixe esta tela aberta. Se o celular apagar a tela, você some da roda e a vez pula para outro colega.</p>
+      <button class="link-btn" id="leave-wait" type="button">Sair da sala</button>
+    </section>
+
+    <!-- 3. aula -->
+    <section data-screen="play" class="contents" hidden>
+      <div id="scene-play" hidden></div>
+      <div class="viewtabs" id="viewtabs" role="group" aria-label="O que mostrar" hidden>
+        <button type="button" id="tab-table" data-view="table" aria-pressed="true"></button>
+        <button type="button" id="tab-chat" data-view="chat" aria-pressed="false">💬 Conversa</button>
+      </div>
+      <div id="table-play" hidden></div>
+      <ul class="crew" id="crew-play" aria-label="Quem está na sala"></ul>
+      <div class="feed" id="feed" aria-live="polite" aria-label="Conversa da roda"></div>
+      <p class="notice sound-note" id="sound-note" hidden>
+        <span>O celular bloqueou o áudio automático.</span>
+        <button class="mini" id="sound-fix" type="button">Ativar som</button>
+      </p>
+      <p class="notice" id="turn-note" hidden></p>
+      <button class="link-btn" id="leave-play" type="button">Sair da sala</button>
+    </section>
+
+    <!-- 4. acabou / saiu -->
+    <section class="panel" data-screen="end" aria-labelledby="end-title" hidden>
+      <h2 id="end-title">Aula encerrada</h2>
+      <span class="bubi-slot" data-bubi="joy"></span>
+      <p class="lede" id="end-lede">Obrigado por participar!</p>
+      <ul class="stats" id="end-stats" hidden></ul>
+      <div id="end-history-wrap" hidden>
+        <p class="hint">Suas falas e correções (só você vê isto):</p>
+      </div>
+      <a class="btn btn-primary" href="/sala.html" id="again">Entrar em outra sala</a>
+    </section>
+  </main>
+
+  <!-- barra de escrever e falar: só aparece na vez do aluno -->
+  <div class="composer" id="dock" hidden>
+    <div class="status" id="status" data-state="idle">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p id="live" aria-live="polite"></p>
+      <div class="rec-actions">
+        <button class="mini" id="clear" type="button">Apagar</button>
+        <button class="mini" id="cancel" type="button">Cancelar</button>
+      </div>
+    </div>
+    <form class="composer-row" id="form">
+      <button id="mic" class="mic" type="button" data-state="idle" aria-label="Falar">
+        <svg class="ico-mic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="3" width="10" height="17" rx="5"/><path d="M6.5 15a9.5 9.5 0 0 0 19 0M16 25v4"/></svg>
+        <svg class="ico-stop" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="4"/></svg>
+      </button>
+      <div class="msgbox">
+        <input type="text" id="text" placeholder="Ou escreva em inglês" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" aria-label="Escrever em inglês">
+        <button class="send" id="send" type="submit" aria-label="Enviar" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <span>Feito por <b>Arthur Benedetti</b></span>
+  <a href="https://github.com/ArthurBenedett" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a href="https://linkedin.com/in/arthurbenedetti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a href="/como-funciona.html">Como o coach funciona</a>
+</footer>
+
+<p class="offline" id="offline" role="status" hidden>Sem conexão. Tentando de novo…</p>
+
+<script src="/js/support.js"></script>
+<script src="/js/bubi.js"></script>
+<script type="module" src="/js/sala.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Segredos: nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependências e arquivos gerados
+node_modules/
+.vercel/
+*.log
+
+# Só no meu computador (não fazem parte do projeto)
+.claude/
+_arquivo/
+prints-etapa4/
+eval/saidas/rodada1b/
+eval/saidas/rodada3b/
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<script src="/js/theme-init.js"></script>
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#38b6ff">
+<meta name="description" content="Pratique inglês falando em voz alta. O coach responde, corrige seus erros e traduz.">
+<title>Only English!</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/brand.css">
+</head>
+<body>
+<a class="skip" href="#chat">Ir para a conversa</a>
+
+<div class="shell">
+  <aside class="rail" id="rail" data-open="false">
+    <div class="brand">
+      <div class="brand-text">
+        <h1 class="logo"><img src="/img/logo.png" alt="Only English!" width="751" height="446"></h1>
+        <p class="tagline">Aqui só se fala inglês. Pode errar, que eu corrijo.</p>
+      </div>
+      <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="rail-panel" aria-label="Abrir ajustes">
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="rail-panel" id="rail-panel">
+    <div class="theme-bar">
+      <fieldset data-hint="style">
+        <legend class="sr-only">Visual</legend>
+        <div class="seg">
+          <label><input type="radio" name="style" value="sticker"><span>Adesivo</span></label>
+          <label><input type="radio" name="style" value="minimal"><span>Minimal</span></label>
+        </div>
+      </fieldset>
+      <button class="icon-btn" id="mode" type="button" aria-pressed="false" aria-label="Ativar modo escuro" data-hint="mode">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+      </button>
+    </div>
+
+    <details class="settings" id="settings">
+      <summary>Ajustes</summary>
+      <div class="fields">
+        <fieldset class="field" data-hint="level">
+          <legend>Nível</legend>
+          <div class="seg">
+            <label><input type="radio" name="level" value="beginner"><span>Iniciante</span></label>
+            <label><input type="radio" name="level" value="intermediate" checked><span>Médio</span></label>
+            <label><input type="radio" name="level" value="advanced"><span>Avançado</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-hint="rate">
+          <legend>Velocidade da voz</legend>
+          <div class="seg">
+            <label><input type="radio" name="rate" value="0.75"><span>Lenta</span></label>
+            <label><input type="radio" name="rate" value="0.9"><span>Calma</span></label>
+            <label><input type="radio" name="rate" value="1" checked><span>Normal</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field" data-hint="voice">
+          <label for="voice">Voz do coach</label>
+          <select id="voice"></select>
+        </div>
+
+        <label class="switch" data-hint="handsfree">
+          <input type="checkbox" id="handsfree" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Conversa contínua</b>
+          <small>Abre o microfone sozinho depois de cada resposta.</small>
+        </label>
+
+        <label class="switch" data-hint="live">
+          <input type="checkbox" id="live-check" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Correção ao vivo</b>
+          <small>Mostra os erros enquanto você fala, antes de enviar.</small>
+        </label>
+
+        <label class="switch" data-hint="review">
+          <input type="checkbox" id="review" role="switch">
+          <span class="track"><span class="thumb"></span></span>
+          <b>Conferir antes de enviar</b>
+          <small>O texto vai para a caixa de baixo, e você corrige antes de mandar.</small>
+        </label>
+
+        <label class="switch" data-hint="sounds">
+          <input type="checkbox" id="sounds" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Efeitos sonoros</b>
+          <small>Sons ao gravar, enviar e clicar.</small>
+        </label>
+
+        <label class="switch" data-hint="hints">
+          <input type="checkbox" id="hovercards" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Dicas ao passar o mouse</b>
+          <small>Cartões que explicam cada botão.</small>
+        </label>
+      </div>
+    </details>
+
+    <div class="rail-foot">
+      <button class="link-btn" id="reset" type="button" data-hint="reset">Recomeçar do zero</button>
+      <div class="class-card">
+        <span class="class-ico" aria-hidden="true">👥</span>
+        <div class="class-text"><b>Aula com a turma</b><small>O professor cria uma sala e a IA conduz a roda.</small></div>
+        <div class="class-actions">
+          <a class="btn btn-sm" href="/professor.html">Criar sala</a>
+          <a class="btn btn-sm" href="/sala.html">Entrar</a>
+        </div>
+      </div>
+      <details class="privacy">
+        <summary>Privacidade</summary>
+        <p>Este site não guarda o que você fala nem escreve. O Chrome transcreve o seu áudio (por isso o áudio vai para o Google), e o texto vai para a IA (Groq) para gerar a resposta. Não coloque dados pessoais.</p>
+      </details>
+    </div>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <div id="demo-banner" class="banner demo-banner" role="status" hidden></div>
+    <div id="support-banner" class="banner support-banner" data-needs="recognition" role="alert" hidden>
+      <b>Este navegador não entende a sua voz.</b> Para falar em inglês, abra o Only English! no <b>Google Chrome</b> (no computador ou no Android). Enquanto isso, você pode digitar.
+    </div>
+
+    <main id="chat" class="chat" tabindex="-1" aria-live="polite" aria-label="Conversa"></main>
+
+    <div class="dock">
+      <button id="mic" class="mic" type="button" data-state="idle" aria-label="Falar" data-hint="mic">
+        <svg class="ico-mic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="11" y="3" width="10" height="17" rx="5"/>
+          <path d="M6.5 15a9.5 9.5 0 0 0 19 0M16 25v4"/>
+        </svg>
+        <svg class="ico-stop" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <rect x="8" y="8" width="16" height="16" rx="4"/>
+        </svg>
+      </button>
+
+      <div class="dock-body">
+        <div class="status" id="status" data-state="idle">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <p id="live" aria-live="polite">Aperte espaço para falar em inglês. Aperte de novo para enviar.</p>
+          <div class="rec-actions">
+            <button class="mini" id="clear" type="button" data-hint="clear">Apagar</button>
+            <button class="mini" id="cancel" type="button" data-hint="cancel">Cancelar</button>
+          </div>
+        </div>
+        <form class="typebar" id="form">
+          <input type="text" id="text" placeholder="Escreva em inglês" autocomplete="off" aria-label="Mensagem em inglês">
+          <button class="btn" type="submit" aria-label="Enviar" data-hint="send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+    <footer class="site-foot">
+      <span>Feito por <b>Arthur Benedetti</b></span>
+      <a href="https://github.com/ArthurBenedett" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/arthurbenedetti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="/como-funciona.html">Como o coach funciona</a>
+    </footer>
+  </div>
+</div>
+
+<template id="tpl-empty">
+  <section class="empty" id="empty">
+    <div class="empty-hero">
+      <span class="bubi-slot" data-bubi="talk"></span>
+      <p class="empty-bubble">Hi! Let’s talk about anything.</p>
+    </div>
+    <h2>Fale em inglês.<span>Pode errar, que eu corrijo.</span></h2>
+    <p class="lede">Eu puxo assunto em inglês. Você responde em voz alta e eu aponto o que dá para melhorar, sem julgar.</p>
+    <button class="btn btn-primary btn-big" type="button" data-start>Bora começar</button>
+    <div class="topics">
+      <p>Ou escolha um assunto</p>
+      <ul>
+        <li><button class="chip" type="button" data-start data-topic="travel"><i class="chip-ico" aria-hidden="true">✈️</i>Viagem</button></li>
+        <li><button class="chip" type="button" data-start data-topic="work"><i class="chip-ico" aria-hidden="true">💼</i>Trabalho</button></li>
+        <li><button class="chip" type="button" data-start data-topic="food and cooking"><i class="chip-ico" aria-hidden="true">🍳</i>Comida</button></li>
+        <li><button class="chip" type="button" data-start data-topic="movies and TV series"><i class="chip-ico" aria-hidden="true">🎬</i>Filmes e séries</button></li>
+        <li><button class="chip" type="button" data-start data-topic="music"><i class="chip-ico" aria-hidden="true">🎵</i>Música</button></li>
+        <li><button class="chip" type="button" data-start data-topic="technology"><i class="chip-ico" aria-hidden="true">💻</i>Tecnologia</button></li>
+        <li><button class="chip" type="button" data-start data-topic="sports"><i class="chip-ico" aria-hidden="true">⚽</i>Esportes</button></li>
+        <li><button class="chip" type="button" data-start data-topic="my daily routine"><i class="chip-ico" aria-hidden="true">⏰</i>Rotina</button></li>
+      </ul>
+    </div>
+  </section>
+</template>
+
+<script src="/js/support.js"></script>
+<script src="/js/bubi.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/hints.js"></script>
+</body>
+</html>

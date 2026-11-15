@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<script src="/js/theme-init.js"></script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#38b6ff">
+<meta name="description" content="Crie uma sala, mostre o código na tela e conduza a conversa da turma em inglês.">
+<title>Professor · Only English!</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/party.css">
+<link rel="stylesheet" href="/css/brand.css">
+</head>
+<body class="app app-teacher">
+<a class="skip" href="#main">Ir para a sala</a>
+
+<div class="topstack">
+  <header class="pbar">
+    <a class="home" href="/" aria-label="Only English!, página inicial"><span class="logo"><img src="/img/logo.png" alt="" width="751" height="446"></span></a>
+    <span class="pbar-code" id="code-badge" hidden></span>
+    <div class="pbar-tools">
+      <button class="tool-btn" id="style" type="button"></button>
+      <button class="icon-btn" id="mode" type="button" aria-pressed="false" aria-label="Ativar modo escuro">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+      </button>
+      <button class="icon-btn" id="settings-btn" type="button" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="support-banner" class="banner support-banner" data-needs="synthesis" role="alert" hidden>
+    <b>Este navegador não sabe falar em voz alta.</b> As perguntas da aula são lidas em voz alta: abra o Only English! no <b>Google Chrome</b> (no computador ou no Android).
+  </div>
+</div>
+
+<main id="main" class="tstage" tabindex="-1">
+
+  <!-- 1. criar sala -->
+  <section class="panel" data-screen="setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Criar uma sala</h2>
+    <p class="lede">Os alunos entram pelo celular com um código. A IA conduz a conversa da turma e corrige cada um em particular.</p>
+    <form class="contents" id="setup-form" novalidate>
+      <fieldset class="pfield">
+        <legend>Onde a conversa acontece <span class="opt">(opcional)</span></legend>
+        <div class="scene-grid" id="scene-grid" role="radiogroup" aria-label="Cenário da aula"></div>
+        <p class="hint" id="scene-hint">Escolha um lugar e a IA vira um personagem dele (garçom, atendente, entrevistador...) e conduz a história, uma etapa por vez. Sem cenário, é só uma conversa sobre o assunto.</p>
+        <label class="switch" id="scene-view-row" hidden>
+          <input type="checkbox" id="scene-view" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Mostrar a cena na tela</b>
+          <small>Uma mesa (ou o lugar do cenário) com um círculo para cada aluno e um balão de fala em cima de quem está falando.</small>
+        </label>
+      </fieldset>
+
+      <div class="fields-grid">
+        <div class="pfield">
+          <label for="topic">Assunto da conversa</label>
+          <select id="topic">
+            <option value="travel">Viagem</option>
+            <option value="work">Trabalho</option>
+            <option value="food and cooking">Comida</option>
+            <option value="movies and TV series">Filmes e séries</option>
+            <option value="music">Música</option>
+            <option value="technology">Tecnologia</option>
+            <option value="sports">Esportes</option>
+            <option value="my daily routine">Rotina</option>
+            <option value="school and studying">Escola e estudos</option>
+            <option value="hobbies and free time">Hobbies</option>
+            <option value="__custom">Outro assunto…</option>
+          </select>
+          <input class="pinput" id="topic-custom" maxlength="80" placeholder="Escreva em inglês, por exemplo: my city" hidden aria-label="Outro assunto, em inglês">
+        </div>
+
+        <fieldset class="pfield">
+          <legend>Nível da turma</legend>
+          <div class="seg">
+            <label><input type="radio" name="level" value="beginner"><span>Iniciante</span></label>
+            <label><input type="radio" name="level" value="intermediate" checked><span>Médio</span></label>
+            <label><input type="radio" name="level" value="advanced"><span>Avançado</span></label>
+          </div>
+        </fieldset>
+
+        <div class="pfield">
+          <label for="seconds">Tempo de cada vez</label>
+          <select id="seconds">
+            <option value="30">30 segundos</option>
+            <option value="45" selected>45 segundos</option>
+            <option value="60">1 minuto</option>
+            <option value="90">1 minuto e meio</option>
+          </select>
+          <p class="hint">É só um relógio na tela. Quem passa a vez é você.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="shuffle" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Sortear a ordem</b>
+          <small>Desligado, a ordem é a de chegada.</small>
+        </label>
+
+        <label class="switch">
+          <input type="checkbox" id="share" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Mostrar a conversa para a turma</b>
+          <small>Cada aluno lê o que os colegas falaram. As correções continuam só com cada aluno e com você.</small>
+        </label>
+
+        <div class="pfield">
+          <label for="on-timeout">Quando o tempo do aluno acabar</label>
+          <select id="on-timeout">
+            <option value="send" selected>Enviar o que ele falou e passar a vez</option>
+            <option value="skip">Só passar a vez</option>
+            <option value="wait">Esperar eu apertar "Pular a vez"</option>
+          </select>
+          <p class="hint">Você pode mudar isso depois, com a aula andando, no botão de configurações.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="student-voice" role="switch" checked>
+          <span class="track"><span class="thumb"></span></span>
+          <b>Celulares leem as perguntas</b>
+          <small>Cada aluno ouve a IA no próprio celular.</small>
+        </label>
+      </div>
+
+      <fieldset class="pfield">
+        <legend>Como a aula funciona</legend>
+        <div class="mode-opt" data-active="true"><b>A IA conduz a roda</b><small>A IA faz uma pergunta para cada aluno, reage ao que ele disse e passa a vez.</small></div>
+        <div class="mode-opt"><b>Alunos conversam entre si</b><small>Em breve.</small></div>
+        <div class="mode-opt"><b>Papéis (cena de teatro)</b><small>Em breve.</small></div>
+      </fieldset>
+
+      <p class="form-error" id="setup-error" role="alert" hidden></p>
+      <div class="setup-foot">
+        <div class="pfield">
+          <label for="access">Código de acesso</label>
+          <input class="pinput" id="access" type="password" autocomplete="off" placeholder="O mesmo código do site">
+          <p class="hint">Só quem tem o código cria salas. Os alunos não precisam dele.</p>
+        </div>
+        <button class="btn btn-primary btn-big" id="create-btn" type="submit">Criar sala</button>
+      </div>
+    </form>
+    <p class="privacy-line">Privacidade: a sala guarda só apelidos e o texto das falas, e se apaga sozinha. O áudio é transcrito pelo Chrome dos alunos (vai para o Google) e o texto vai para a IA (Groq). Avise os alunos para não dizerem dados pessoais.</p>
+  </section>
+
+  <!-- 2. sala (espera, aula e fim) -->
+  <div class="tgrid" data-screen="room" hidden>
+    <div class="tcol">
+
+      <!-- espera: código, QR e começar -->
+      <section class="panel" id="invite" aria-labelledby="invite-title">
+        <h2 id="invite-title">Alunos, entrem com este código</h2>
+        <p class="bigcode" id="bigcode" aria-label="Código da sala"></p>
+        <div class="invite-row">
+          <div class="qr" id="qr"></div>
+          <div class="invite-text">
+            <p class="lede">Aponte a câmera do celular para o QR code, ou digite o código em <b id="join-host"></b>.</p>
+            <div class="linkrow">
+              <code id="link"></code>
+              <button class="btn" id="copy" type="button">Copiar link</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-primary btn-big" id="start" type="button">Começar a aula</button>
+        </div>
+      </section>
+
+      <!-- aula: o palco, bom para projetar na sala -->
+      <section class="stage-card" id="stage" aria-live="polite" hidden>
+        <div id="stage-scene" hidden></div>
+        <div id="stage-table" hidden></div>
+        <div class="stage-top">
+          <span id="stage-avatar"></span>
+          <div class="stage-who">
+            <p class="stage-label" id="stage-label">Falando agora</p>
+            <p class="turn-name" id="turn-name"></p>
+          </div>
+          <div id="ring-slot"></div>
+        </div>
+        <p class="bigprompt" id="prompt-text"></p>
+        <div id="prompt-extras"></div>
+        <div class="stage-actions">
+          <button class="btn" id="pause" type="button">Pausar</button>
+          <button class="btn" id="skip" type="button">Pular a vez</button>
+          <span class="spacer"></span>
+          <button class="btn" id="fullscreen" type="button">Tela cheia</button>
+        </div>
+      </section>
+
+      <!-- opções da aula -->
+      <section class="card" id="options" aria-label="Opções da aula">
+        <div class="stage-actions">
+          <label class="switch inline">
+            <input type="checkbox" id="speak-prompts" role="switch" checked>
+            <span class="track"><span class="thumb"></span></span>
+            <b>Ler as perguntas em voz alta</b>
+          </label>
+          <span class="spacer"></span>
+          <button class="btn btn-danger" id="end" type="button">Encerrar aula</button>
+        </div>
+        <p class="privacy-line">A tela do professor lê cada pergunta da IA, para a turma toda ouvir.</p>
+        <p class="form-error" id="room-error" role="alert" hidden></p>
+      </section>
+
+      <!-- fim -->
+      <section class="panel" id="ended-panel" aria-labelledby="ended-title" hidden>
+        <span class="bubi-slot" data-bubi="joy"></span>
+        <h2 id="ended-title">Aula encerrada</h2>
+        <p class="lede" id="ended-lede"></p>
+        <div class="controls">
+          <button class="btn" id="report" type="button" hidden>Baixar relatório (.txt)</button>
+          <button class="btn btn-danger" id="wipe" type="button">Apagar tudo agora</button>
+          <button class="btn btn-primary" id="again" type="button">Criar outra sala</button>
+        </div>
+        <p class="hint">Se você não apagar, a sala some sozinha em 1 hora.</p>
+      </section>
+    </div>
+
+    <div class="tcol fill">
+      <section class="card" aria-labelledby="roster-title">
+        <div class="card-head">
+          <h3 id="roster-title">Turma <span id="roster-count"></span></h3>
+          <ul class="meter" id="meter"></ul>
+        </div>
+        <ul class="crew" id="roster"></ul>
+        <p class="privacy-line">A bolinha verde mostra quem está com a tela aberta agora.</p>
+      </section>
+
+      <section class="card fill" aria-labelledby="log-title">
+        <div class="card-head">
+          <h3 id="log-title">Falas e correções</h3>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por aluno"></div>
+        <p class="privacy-line">Só você vê as correções. Cada aluno vê apenas as próprias.</p>
+        <div class="log" id="log"><p class="log-empty">Ainda ninguém falou.</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <span>Feito por <b>Arthur Benedetti</b></span>
+  <a href="https://github.com/ArthurBenedett" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a href="https://linkedin.com/in/arthurbenedetti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a href="/como-funciona.html">Como o coach funciona</a>
+</footer>
+
+<p class="offline" id="offline" role="status" hidden>Sem conexão. Tentando de novo…</p>
+
+<script src="/js/support.js"></script>
+<script src="/js/bubi.js"></script>
+<script type="module" src="/js/professor.js"></script>
+</body>
+</html>

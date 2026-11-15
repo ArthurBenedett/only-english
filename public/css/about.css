@@ -1,0 +1,86 @@
+/* Página "Como o coach funciona". Usa só as cores e medidas que o resto do site já usa (styles.css / party.css). */
+
+body.about-page { min-height: 100dvh; display: flex; flex-direction: column; }
+body.about-page .topstack { flex: none; }
+
+.about {
+  flex: 1;
+  width: min(100% - 2 * var(--s4), 48rem);
+  margin-inline: auto;
+  padding: var(--s6) 0 var(--s6);
+  display: grid; gap: var(--s7);
+  align-content: start;
+}
+.about section { display: grid; gap: var(--s4); min-width: 0; }
+.about h1, .about h2, .about h3 { margin: 0; line-height: 1.15; text-wrap: balance; color: var(--text); }
+.about h1 { font-size: clamp(2.1rem, 1.4rem + 3.5vw, 3.4rem); }
+.about h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); }
+.about h3 { font-size: var(--t-lg); font-weight: 800; margin-top: var(--s2); }
+:root[data-style="sticker"] .about h1,
+:root[data-style="sticker"] .about h2 { font-family: var(--display); font-weight: 400; }
+.about p { margin: 0; line-height: 1.55; text-wrap: pretty; }
+.about .lede { margin-top: var(--s3); font-size: var(--t-lg); color: var(--text-soft); max-width: 40rem; }
+.about a { color: var(--strong); font-weight: 700; text-underline-offset: .2em; }
+.about code { font-size: .9em; }
+
+/* o caminho de uma frase */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); counter-reset: none; }
+.flow li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); align-items: start;
+  padding: var(--s4);
+  background: var(--surface);
+  border: var(--edge-w) solid var(--edge); border-radius: var(--r-xl);
+  box-shadow: var(--lift-sm);
+}
+.flow-ico { display: grid; place-items: center; width: 3rem; height: 3rem; font-size: 1.5rem; background: var(--tip-soft); border: var(--edge-w) solid var(--edge); border-radius: 50%; }
+.flow h3 { margin: 0 0 var(--s1); }
+.flow p { color: var(--text-soft); font-size: var(--t-md); }
+@media (min-width: 54em) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.about-note {
+  padding: var(--s3) var(--s4);
+  background: var(--tip-soft);
+  border: var(--edge-w) solid var(--edge); border-radius: var(--r-md);
+  font-size: var(--t-md);
+}
+
+/* regras */
+.rules, .reading { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--s2); line-height: 1.5; }
+.rules li::marker, .reading li::marker { color: var(--strong); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chips li {
+  padding: .35rem .8rem;
+  background: var(--surface); color: var(--text);
+  border: var(--edge-w) solid var(--edge); border-radius: 999px;
+  font-size: var(--t-sm); font-weight: 700;
+}
+
+/* tabela da avaliação */
+.eval-wrap { min-width: 0; }
+.eval-loading { color: var(--text-soft); font-size: var(--t-md); }
+.eval-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-sm); background: var(--surface); border: var(--edge-w) solid var(--edge); border-radius: var(--r-md); overflow: hidden; }
+.eval-table th, .eval-table td { padding: var(--s3); text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--edge) 18%, transparent); }
+.eval-table thead th { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); background: var(--tip-soft); }
+.eval-table tbody tr:last-child > * { border-bottom: 0; }
+.eval-table tr.is-ours > * { background: color-mix(in srgb, var(--strong) 8%, var(--surface)); }
+.eval-table .row-name { font-weight: 600; }
+.eval-table .row-name b { font-weight: 800; }
+.eval-table .tag { display: inline-block; margin-left: var(--s2); padding: .1rem .5rem; font-size: var(--t-xs); font-weight: 800; color: var(--on-strong); background: var(--strong); border-radius: 999px; }
+.eval-table td { font-variant-numeric: tabular-nums; font-weight: 700; }
+.eval-meta { font-size: var(--t-xs); color: var(--text-soft); }
+
+/* celular: cada linha da tabela vira um cartão, com o nome de cada número ao lado dele */
+@media (max-width: 54em) {
+  .eval-table, .eval-table tbody, .eval-table tr, .eval-table td, .eval-table th { display: block; }
+  .eval-table { border: 0; background: transparent; overflow: visible; }
+  .eval-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .eval-table tbody { display: grid; gap: var(--s3); }
+  .eval-table tr { background: var(--surface); border: var(--edge-w) solid var(--edge); border-radius: var(--r-md); overflow: hidden; }
+  .eval-table tr.is-ours { background: color-mix(in srgb, var(--strong) 8%, var(--surface)); }
+  .eval-table th.row-name { background: var(--tip-soft); border-bottom: 1px solid color-mix(in srgb, var(--edge) 18%, transparent); font-size: var(--t-md); }
+  .eval-table td { display: flex; justify-content: space-between; gap: var(--s3); border-bottom: 1px solid color-mix(in srgb, var(--edge) 12%, transparent); }
+  .eval-table td::before { content: attr(data-label); font-weight: 600; color: var(--text-soft); }
+  .eval-table tr > td:last-child { border-bottom: 0; }
+}

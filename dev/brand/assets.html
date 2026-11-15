@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@900&display=swap">
+<style>html,body{margin:0;padding:0;background:transparent}svg{display:block}</style></head>
+<body><div id="app"></div><pre id="bb" style="display:none"></pre>
+<script src="logos4.js"></script><script src="slap.js"></script><script src="frases.js"></script><script src="final.js"></script>
+<script>
+// #mark ou #full  [:escala:x:y:w:h]   gera o logo recortado. Sem os números, só mede.
+const [kind, scale, X, Y, W, H] = location.hash.slice(1).split(':');
+const inner = kind === 'full' ? finalInner() : wtext('Only', 34, 148, 128) + wtext('English', 34, 275, 128) + bang({ x: 566, y: 250, s: .48 });
+const svgText = (vb, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}" style="overflow:visible">${DIE2}<g id="stk" transform="rotate(-3 320 180)"><g filter="url(#die2)">${inner}</g></g></svg>`;
+document.getElementById('app').innerHTML = svgText('0 0 640 360', 640, 360);
+if (!scale) {
+  const r = document.getElementById('stk').getBoundingClientRect();
+  document.getElementById('bb').textContent = JSON.stringify({ x: r.x, y: r.y, w: r.width, h: r.height });
+} else {
+  const s = Number(scale), pad = 26;
+  const x = Number(X) - pad, y = Number(Y) - pad, w = Number(W) + 2 * pad, h = Number(H) + 2 * pad;
+  document.getElementById('app').innerHTML = svgText(`${x} ${y} ${w} ${h}`, Math.ceil(w * s), Math.ceil(h * s));
+}
+</script></body></html>

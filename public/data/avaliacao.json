@@ -1,0 +1,102 @@
+{
+ "gerado": "2026-11-15T04:38:03.639Z",
+ "rodada": "3",
+ "titulo": "Rodada 3: prompt novo, todas no nível intermediário (temperatura 0)",
+ "temperatura": 0,
+ "nivel": "intermediário",
+ "frases": {
+  "total": 80,
+  "comErro": 60,
+  "corretas": 20
+ },
+ "configs": [
+  {
+   "prompt": "especializado",
+   "modelo": "gpt-oss-120b",
+   "producao": true,
+   "detectou": {
+    "ok": 56,
+    "n": 60
+   },
+   "correcaoCerta": {
+    "ok": 52,
+    "n": 56
+   },
+   "falsosAlarmes": {
+    "ok": 0,
+    "n": 20
+   },
+   "descartadas": {
+    "ok": 1,
+    "n": 80
+   },
+   "latenciaMedianaMs": 838
+  },
+  {
+   "prompt": "generico",
+   "modelo": "gpt-oss-120b",
+   "producao": true,
+   "detectou": {
+    "ok": 57,
+    "n": 60
+   },
+   "correcaoCerta": {
+    "ok": 51,
+    "n": 57
+   },
+   "falsosAlarmes": {
+    "ok": 1,
+    "n": 20
+   },
+   "descartadas": {
+    "ok": 26,
+    "n": 80
+   },
+   "latenciaMedianaMs": 664
+  },
+  {
+   "prompt": "especializado",
+   "modelo": "gpt-oss-20b",
+   "producao": false,
+   "detectou": {
+    "ok": 45,
+    "n": 60
+   },
+   "correcaoCerta": {
+    "ok": 41,
+    "n": 45
+   },
+   "falsosAlarmes": {
+    "ok": 0,
+    "n": 20
+   },
+   "descartadas": {
+    "ok": 2,
+    "n": 80
+   },
+   "latenciaMedianaMs": 533
+  },
+  {
+   "prompt": "generico",
+   "modelo": "gpt-oss-20b",
+   "producao": false,
+   "detectou": {
+    "ok": 58,
+    "n": 60
+   },
+   "correcaoCerta": {
+    "ok": 53,
+    "n": 58
+   },
+   "falsosAlarmes": {
+    "ok": 0,
+    "n": 20
+   },
+   "descartadas": {
+    "ok": 29,
+    "n": 80
+   },
+   "latenciaMedianaMs": 446
+  }
+ ]
+}

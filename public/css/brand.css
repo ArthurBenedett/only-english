@@ -1,0 +1,174 @@
+/* ============ Only English! 2.0: logo novo, mascote Bubi e acabamento ============
+   Carregado por último nas três páginas, por cima de styles.css e party.css. */
+
+:root {
+  --t-xs: .875rem;                       /* menor texto: 14px (antes 13px) */
+  --bubi-body: #38b6ff;
+  --bubi-ink: #0a2540;
+  --bubi-cheek: #ff7a7a;
+  --bubi-tongue: #ff5d5d;
+}
+:root[data-mode="dark"] { --bubi-ink: #04101d; }
+
+/* ---------- logo (imagem recortada, com a borda branca de adesivo) ---------- */
+.logo { rotate: none; text-shadow: none; -webkit-text-stroke: 0; line-height: 0; }
+:root[data-style="sticker"] .logo { rotate: none; text-shadow: none; -webkit-text-stroke: 0; }
+.logo img { display: block; width: min(100%, 15rem); height: auto; }
+.pbar .logo img { width: auto; height: 2.8rem; }
+@media (max-width: 54em) {
+  .logo img { width: auto; height: 3.3rem; }
+  .pbar .logo img { height: 3rem; }
+}
+
+/* ---------- o Bubi ---------- */
+.bubi { display: block; width: 100%; height: auto; overflow: visible; }
+.bubi .b-shadow { fill: var(--bubi-ink); stroke: var(--bubi-ink); stroke-width: 4.4; stroke-linejoin: round; transform: translate(0, 5px); }
+.bubi .b-body { fill: var(--bubi-body); stroke: var(--bubi-ink); stroke-width: 4.4; stroke-linejoin: round; }
+.bubi .b-shine { fill: none; stroke: #fff; stroke-width: 4.4; stroke-linecap: round; opacity: .8; }
+.bubi .b-ink { fill: var(--bubi-ink); stroke: none; }
+.bubi .b-thick { stroke: var(--bubi-ink); stroke-width: 3; stroke-linejoin: round; }
+.bubi .b-white { fill: #fff; }
+.bubi .b-cheek { fill: var(--bubi-cheek); opacity: .75; }
+.bubi .b-tongue { fill: var(--bubi-tongue); }
+.bubi .b-line { fill: none; stroke: var(--bubi-ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.bubi-slot { display: block; width: 6.5rem; flex: none; }
+.panel .bubi-slot { width: 7rem; }
+
+/* rostinho ao lado das respostas da IA (conversa individual) */
+.msg.ai { position: relative; padding-left: 3.2rem; }
+.bubi-av { position: absolute; left: 0; top: .1rem; width: 2.6rem; }
+.msg.ai .typing { padding-block: var(--s3); }
+
+/* avatar da IA nas salas */
+.avatar[data-face] { width: calc(var(--size) * 1.2); height: auto; aspect-ratio: auto; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.avatar[data-face] .bubi { width: 100%; }
+
+/* ---------- tela inicial ---------- */
+.empty-hero { display: flex; align-items: flex-end; gap: var(--s2); margin-bottom: var(--s4); }
+.empty-hero .bubi-slot { width: clamp(6.5rem, 14vw, 9rem); }
+.empty-bubble {
+  margin: 0 0 2.4rem; padding: var(--s3) var(--s4);
+  background: var(--surface); color: var(--text);
+  border: var(--edge-w) solid var(--edge);
+  border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--s1);
+  box-shadow: var(--lift-sm);
+  font-size: var(--t-lg); font-weight: 700;
+}
+:root[data-style="sticker"] .empty-bubble { border-width: 3px; box-shadow: 3px 3px 0 var(--sk-shadow); }
+.empty h2 span { display: block; margin-top: .12em; font-size: .62em; line-height: 1.1; color: var(--wave); }
+
+.chip { display: inline-flex; align-items: center; gap: var(--s2); padding: .35rem var(--s4) .35rem .4rem; }
+.chip-ico {
+  display: grid; place-items: center; flex: none;
+  width: 1.9rem; height: 1.9rem;
+  font-style: normal; font-size: 1rem; line-height: 1;
+  background: var(--cc, var(--yellow));
+  border: 2px solid var(--sk-edge, #0a2540); border-radius: 50%;
+}
+.topics li:nth-child(1) .chip-ico { --cc: #ffd23f; } .topics li:nth-child(2) .chip-ico { --cc: #5fd6a0; }
+.topics li:nth-child(3) .chip-ico { --cc: #ff9cc2; } .topics li:nth-child(4) .chip-ico { --cc: #b9aeff; }
+.topics li:nth-child(5) .chip-ico { --cc: #ffa94d; } .topics li:nth-child(6) .chip-ico { --cc: #7dd3fc; }
+.topics li:nth-child(7) .chip-ico { --cc: #ff8f8f; } .topics li:nth-child(8) .chip-ico { --cc: #fff1b8; }
+
+/* cartão "Aula com a turma" (no lugar dos dois links soltos) */
+.rail-foot { justify-items: stretch; }
+.class-card {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s2) var(--s3); align-items: center;
+  padding: var(--s4);
+  background: var(--yellow); color: #0a2540;
+  border: 3px solid var(--sk-edge, #0a2540); border-radius: var(--r-lg);
+  box-shadow: 3px 3px 0 var(--sk-shadow, #0a2540);
+}
+.class-ico { font-size: 1.7rem; line-height: 1; }
+.class-text b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.1rem; line-height: 1.1; }
+.class-text small { display: block; margin-top: .15rem; font-size: var(--t-xs); font-weight: 700; line-height: 1.3; }
+.class-actions { grid-column: 1 / -1; display: flex; gap: var(--s2); }
+.btn-sm { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .4rem .95rem; font-size: var(--t-sm); text-decoration: none; background: #fff; color: #0a2540; border: 2.5px solid #0a2540; box-shadow: 0 2px 0 #0a2540; }
+.btn-sm:hover { background: #fff7e6; border-color: #0a2540; }
+
+/* ---------- salas ---------- */
+/* o código da sala em "fichas" tortas, como no adesivo */
+.bigcode, :root[data-style="sticker"] .bigcode, :root[data-style="minimal"] .bigcode {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  letter-spacing: 0; -webkit-text-stroke: 0; text-shadow: none; paint-order: normal; color: #0a2540;
+}
+.bigcode span {
+  display: grid; place-items: center;
+  width: 1.4em; height: 1.7em;
+  font-family: var(--display); font-weight: 400;
+  background: #fff; border: 3px solid #0a2540; border-radius: .28em;
+  box-shadow: 0 .07em 0 #0a2540;
+}
+.bigcode span:nth-child(odd) { rotate: -3deg; }
+.bigcode span:nth-child(even) { rotate: 3deg; background: var(--yellow); }
+
+.crew-empty { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 0; font-weight: 700; color: var(--text); background: transparent; border: 0; box-shadow: none; }
+.crew-empty .bubi-slot { width: 3.4rem; }
+
+/* projetor: relógio, nome, QR e endereço maiores */
+.ring[data-low="true"] .timer { color: #b3261e; }
+@media (min-width: 60.01em) {
+  body.app-teacher .qr { width: clamp(9.5rem, 29dvh, 13.5rem); }
+  body.app-teacher .bigcode { font-size: clamp(2.3rem, 1.1rem + 3vw, 3.4rem); }
+  body.app-teacher #join-host { font-size: 1.2em; }
+  body.app-teacher .stage-card[data-table="true"] .ring.big { width: 5.4rem; height: 5.4rem; }
+  body.app-teacher .stage-card[data-table="true"] .ring.big .timer { font-size: 1.55rem; }
+  body.app-teacher .stage-card[data-table="true"] .turn-name { font-size: clamp(1.8rem, 1rem + 1.8vw, 2.8rem); }
+}
+
+/* ---------- acessibilidade ---------- */
+/* sublinhado de erro legível também sobre o balão azul */
+.user .err, .row.mine .err, .mine .bubble .err { text-decoration-color: #0a2540; background: rgb(255 255 255 / .55); }
+:focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; }
+@media (pointer: coarse) {
+  .icon-btn { min-width: 2.75rem; min-height: 2.75rem; }
+  .mini { min-height: 2.5rem; }
+  .btn, .btn-sm { min-height: 2.75rem; }
+  .chip { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* tela inicial mais compacta: cabe com os assuntos mesmo em telas baixas */
+.empty { padding: var(--s3) 0 var(--s5); }
+.empty h2 { font-size: clamp(2.2rem, 1.2rem + 3vw, 3.6rem); margin-bottom: var(--s3); }
+.empty .lede { margin-bottom: var(--s4); }
+.empty-hero { margin-bottom: var(--s3); }
+.empty-hero .bubi-slot { width: clamp(5.5rem, 10vw, 7.5rem); }
+.empty-bubble { margin-bottom: 1.8rem; }
+.topics { margin-top: var(--s5); }
+
+/* sobre os painéis azuis o Bubi fica branco, para não sumir no fundo */
+:root:not([data-mode="dark"]) .panel { --bubi-body: #ffffff; }
+
+/* aviso do modo demonstração */
+.demo-banner { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; font-size: var(--t-sm); font-weight: 700; }
+.demo-banner[hidden] { display: none; }
+.demo-banner .mini { flex: none; }
+
+/* dica do coach: cada correção com a etiqueta do tipo e o porquê */
+.tip .whys { list-style: none; margin: 0 0 var(--s2); padding: 0; display: grid; gap: var(--s2); }
+.tip .why .changes { margin: 0; align-items: baseline; }
+.tip .why .because { margin: .15rem 0 0; }
+.tip .kind { padding: .05rem .55rem; font-size: var(--t-xs); font-weight: 800; background: var(--yellow); color: #0a2540; border: 2px solid var(--sk-edge, #0a2540); border-radius: 999px; }
+
+/* rodapé: "Feito por Arthur Benedetti" + links. O mesmo em todas as telas. */
+.site-foot {
+  flex: none;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .15rem var(--s4);
+  padding: var(--s2) var(--s3) max(var(--s2), env(safe-area-inset-bottom));
+  font-size: var(--t-xs); font-weight: 600; color: var(--text-soft);
+}
+.site-foot b { color: var(--text); font-weight: 800; }
+.site-foot a { color: inherit; font-weight: 700; text-underline-offset: .2em; padding-block: .3rem; }
+.site-foot a:hover { color: var(--text); }
+.site-foot a:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; border-radius: var(--r-sm); }
+.site-foot a[aria-current="page"] { text-decoration: none; color: var(--text); }
+@media (max-width: 54em) { .site-foot { gap: 0 var(--s4); } .site-foot a { padding-block: .4rem; } } /* alvo de toque maior no celular, sem ocupar muito */
+
+/* aviso de navegador sem voz: mais forte que um aviso comum */
+.support-banner { border-color: var(--coral); background: color-mix(in srgb, var(--coral) 22%, var(--surface)); line-height: 1.45; }
+.support-banner[hidden] { display: none; }
+.about-page > .support-banner { width: min(100% - 2 * var(--s4), 48rem); margin: var(--s4) auto 0; }
+.topstack > .support-banner { margin: var(--s2) var(--s3) 0; }
