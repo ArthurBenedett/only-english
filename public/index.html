@@ -113,6 +113,7 @@
 
     <div class="rail-foot">
       <button class="link-btn" id="reset" type="button" data-hint="reset">Recomeçar do zero</button>
+      <button class="perf-open" id="perf-open" type="button"><span aria-hidden="true">📊</span> Meu desempenho</button>
       <div class="class-card">
         <span class="class-ico" aria-hidden="true">👥</span>
         <div class="class-text"><b>Aula com a turma</b><small>O professor cria uma sala e a IA conduz a roda.</small></div>
@@ -123,7 +124,7 @@
       </div>
       <details class="privacy">
         <summary>Privacidade</summary>
-        <p>Este site não guarda o que você fala nem escreve. O Chrome transcreve o seu áudio (por isso o áudio vai para o Google), e o texto vai para a IA (Groq) para gerar a resposta. Não coloque dados pessoais.</p>
+        <p>O servidor deste site não guarda o que você fala nem escreve. As últimas 50 frases e correções ficam só neste navegador, para o "Meu desempenho", e você pode apagar lá. O Chrome transcreve o seu áudio (por isso o áudio vai para o Google), e o texto vai para a IA (Groq) para gerar a resposta. Não coloque dados pessoais.</p>
       </details>
     </div>
     </div>
@@ -174,6 +175,26 @@
   </div>
 </div>
 
+<dialog class="perf" id="perf" aria-labelledby="perf-title">
+  <div class="perf-head">
+    <h2 id="perf-title">Meu desempenho</h2>
+    <button class="mini" id="perf-close" type="button">Fechar</button>
+  </div>
+  <p class="perf-count" id="perf-count"></p>
+  <ul class="perf-suggestions">
+    <li><button class="chip" type="button" data-ask>Qual foi o meu maior erro?</button></li>
+    <li><button class="chip" type="button" data-ask>Quantas frases eu acertei?</button></li>
+    <li><button class="chip" type="button" data-ask>Qual é a minha maior dificuldade?</button></li>
+  </ul>
+  <form class="typebar" id="perf-form">
+    <input type="text" id="perf-question" placeholder="Pergunte sobre o seu treino" autocomplete="off" maxlength="400" aria-label="Sua pergunta sobre o treino">
+    <button class="btn" id="perf-submit" type="submit">Perguntar</button>
+  </form>
+  <p class="perf-answer" id="perf-answer" aria-live="polite" hidden></p>
+  <p class="perf-note">O histórico fica só neste navegador. Ao perguntar, ele vai para o servidor do site, que manda um resumo para a IA. "Acerto" é uma frase que o coach não corrigiu.</p>
+  <button class="mini" id="perf-erase" type="button">Apagar histórico</button>
+</dialog>
+
 <template id="tpl-empty">
   <section class="empty" id="empty">
     <div class="empty-hero">
@@ -202,6 +223,7 @@
 <script src="/js/support.js"></script>
 <script src="/js/bubi.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/desempenho.js"></script>
 <script src="/js/hints.js"></script>
 </body>
 </html>

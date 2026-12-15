@@ -601,6 +601,8 @@ async function send(text, { hidden = false, from, voice = false, unsure = false,
       history[history.length - 1].content = data.heard;
     }
     history.push({ role: 'assistant', content: data.reply });
+    // para o "Meu desempenho" (desempenho.js): a frase do aluno e o que o coach corrigiu nela
+    if (!hidden) saveSentence(voice && data.heard ? data.heard : text, data.changes ?? []);
     preview?.remove(); // a dica completa do coach substitui a prévia
     if (userMsg?.isConnected) {
       markWrongWords(userMsg.querySelector('.bubble'), data.wrong ?? []);
@@ -613,7 +615,8 @@ async function send(text, { hidden = false, from, voice = false, unsure = false,
     busy = false;
     speak(data.reply, () => {
       setStatus();
-      if (handsFreeBox.checked) startListening();
+      // com uma janela aberta por cima, o microfone não abre sozinho
+      if (handsFreeBox.checked && !document.querySelector('dialog[open]')) startListening();
     });
   } catch (err) {
     typing.remove();
@@ -972,6 +975,7 @@ document.addEventListener('keydown', (event) => {
 // Espaço = começar a falar / enviar. Fica de fora quando você está digitando ou usando outro controle.
 document.addEventListener('keydown', (event) => {
   if (event.code !== 'Space' || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (document.querySelector('dialog[open]')) return; // numa janela aberta, o espaço não liga o microfone
   const target = event.target;
   if (target.closest?.('input, textarea, select, summary, [contenteditable]')) return;
   if (target.closest?.('button') && target !== micBtn) return;

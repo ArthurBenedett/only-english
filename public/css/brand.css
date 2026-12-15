@@ -172,3 +172,34 @@
 .support-banner[hidden] { display: none; }
 .about-page > .support-banner { width: min(100% - 2 * var(--s4), 48rem); margin: var(--s4) auto 0; }
 .topstack > .support-banner { margin: var(--s2) var(--s3) 0; }
+
+/* "Meu desempenho": o botão no painel e a janela do agente */
+.perf-open {
+  display: flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 2.9rem; cursor: pointer;
+  font-family: var(--body); font-size: var(--t-md); font-weight: 800; background: #fff; color: #0a2540;
+  border: 3px solid var(--sk-edge, #0a2540); border-radius: var(--r-lg); box-shadow: 3px 3px 0 var(--sk-shadow, #0a2540);
+}
+.perf-open:hover { background: #fff7e6; }
+.perf {
+  width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: var(--s5);
+  color: var(--text); background: var(--surface); border: var(--edge-w) solid var(--edge); border-radius: var(--r-lg); box-shadow: var(--lift-md);
+}
+.perf[open] { display: grid; gap: var(--s4); align-content: start; }
+.perf::backdrop { background: rgb(10 37 64 / .55); }
+.perf-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.perf h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+:root[data-style="sticker"] .perf h2 { font-family: var(--display); font-weight: 400; }
+.perf p { margin: 0; }
+.perf-count, .perf-note { font-size: var(--t-sm); font-weight: 700; color: var(--text-soft); }
+.perf-suggestions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.perf-suggestions .chip { padding: .35rem var(--s4); }
+.perf-suggestions .chip:disabled, .perf .btn:disabled { opacity: .5; cursor: not-allowed; }
+.perf-answer { padding: var(--s4); font-weight: 700; background: var(--tip-soft); border: var(--ctl-w) dashed var(--chip-edge); border-radius: var(--r-md); }
+.perf-answer[hidden], .perf #perf-erase[hidden] { display: none; }
+.perf #perf-erase { justify-self: start; }
+/* na janela o botão de enviar tem texto, não só a seta: largura livre */
+.perf .typebar input { flex: 1; min-width: 0; }
+.perf .typebar .btn { flex: none; width: auto; padding-inline: var(--s4); }
+/* no celular o formulário do chat tem uma área própria na grade; na janela isso criava uma segunda coluna */
+.perf .typebar { grid-area: auto; }
+.perf[open] { grid-template-columns: minmax(0, 1fr); }
