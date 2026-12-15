@@ -21,6 +21,7 @@
     "test:demo": "node dev/demo-test.mjs",
     "test:eval": "node dev/eval-test.mjs",
     "test:site": "node dev/site-test.mjs",
-    "eval": "node --env-file=.env eval/avaliar.js"
+    "eval": "node --env-file=.env eval/avaliar.js",
+    "eval:agente": "node --env-file=.env eval/agente.js"
   }
 }

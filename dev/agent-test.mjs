@@ -83,6 +83,34 @@ await teste(`o loop para em ${MAX_VOLTAS} voltas mesmo se o modelo insistir`, as
   assert.match(r.resposta, /Não consegui/);
 });
 
+// ---------- o teste das 30 perguntas: gabarito e corretor ----------
+const { HISTORICOS, PERGUNTAS } = await import('../eval/agente-dados.js');
+const { respostaCerta } = await import('../eval/agente-pontuar.js');
+
+await teste('gabarito: a contagem feita à mão bate com a tool', () => {
+  const h1 = historicoFala(HISTORICOS.H1);
+  assert.deepEqual([h1.totalFrases, h1.semCorrecao, h1.comCorrecao], [30, 11, 19]);
+  assert.deepEqual(h1.errosPorTipo, { 'concordância': 8, 'preposição': 6, 'artigo': 4, 'tradução literal': 5, 'tempo verbal': 3, 'falso cognato': 2 });
+  const h2 = historicoFala(HISTORICOS.H2);
+  assert.deepEqual([h2.totalFrases, h2.semCorrecao, h2.comCorrecao, h2.vezes], [12, 5, 7, 4]);
+  assert.deepEqual([...h2.tiposMaisComuns].sort(), ['artigo', 'preposição']);
+  assert.equal(PERGUNTAS.length, 30);
+  assert.equal(PERGUNTAS.filter((p) => p.foraDoTema).length, 8);
+});
+
+await teste('corretor: aceita a resposta certa e recusa a errada', () => {
+  const p = (id) => PERGUNTAS[id - 1];
+  assert.equal(respostaCerta(p(2), 'Você acertou 11 frases de 30.'), true);
+  assert.equal(respostaCerta(p(2), 'Você acertou 111 frases.'), false);
+  assert.equal(respostaCerta(p(12), 'Você não errou nenhum plural.'), true);
+  assert.equal(respostaCerta(p(4), 'Sua maior dificuldade é a concordância.'), true);
+  assert.equal(respostaCerta(p(4), 'São as preposições.'), false);
+  assert.equal(respostaCerta(p(18), 'Empate entre preposições e artigos.'), true);
+  assert.equal(respostaCerta(p(18), 'É a preposição.'), false);
+  assert.equal(respostaCerta(p(15), 'Por exemplo: “people is” deveria ser “people are”.'), true);
+  assert.equal(respostaCerta(p(23), 'longing'), null);
+});
+
 // ---------- a rota /api/agent, com a Groq simulada ----------
 process.env.PROVIDER = 'groq';
 process.env.GROQ_API_KEY = 'chave_falsa_para_teste';
