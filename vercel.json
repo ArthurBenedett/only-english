@@ -6,6 +6,9 @@
     "api/chat.js": {
       "maxDuration": 30
     },
+    "api/agent.js": {
+      "maxDuration": 30
+    },
     "api/check.js": {
       "maxDuration": 15
     },

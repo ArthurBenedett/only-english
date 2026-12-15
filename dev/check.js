@@ -90,12 +90,12 @@ const example = existsSync(join(ROOT, '.env.example')) ? read('.env.example') : 
 const exampleLeak = example.split('\n').filter((l) => /^[A-Z_]*(KEY|CODE|TOKEN|SECRET)=/.test(l) && !/=(cole_sua_chave_aqui)?\s*$/.test(l));
 check(example !== '' && exampleLeak.length === 0, '.env.example só tem marcadores, sem valores reais');
 
-// 6b. na internet, as duas rotas da IA têm a trava que fecha tudo sem código de acesso forte
-for (const file of ['lib/chat-handler.js', 'lib/check-handler.js', 'lib/party-handler.js']) {
+// 6b. na internet, todas as rotas da IA têm a trava que fecha tudo sem código de acesso forte
+for (const file of ['lib/chat-handler.js', 'lib/check-handler.js', 'lib/party-handler.js', 'lib/agent-handler.js']) {
   check(existsSync(join(ROOT, file)) && /enforceProductionSafety\(\)/.test(read(file)), `${file} usa a trava "sem código de acesso, fechado" na internet`);
 }
 const apiFiles = files.filter((f) => rel(f).startsWith('api/')).map(rel).sort();
-check(JSON.stringify(apiFiles) === JSON.stringify(['api/chat.js', 'api/check.js', 'api/party.js']), 'A pasta api/ só tem as três rotas (chat, check e party)', apiFiles.join(', '));
+check(JSON.stringify(apiFiles) === JSON.stringify(['api/agent.js', 'api/chat.js', 'api/check.js', 'api/party.js']), 'A pasta api/ só tem as quatro rotas (agent, chat, check e party)', apiFiles.join(', '));
 // só quem tem o código de acesso cria salas (é o que impede estranhos de gastar a IA)
 check(/action === 'create'[\s\S]{0,200}enforceAccessCode/.test(read('lib/party-handler.js')), 'Criar sala exige o código de acesso');
 

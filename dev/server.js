@@ -9,6 +9,7 @@ import { Readable } from 'node:stream';
 import { handleChat } from '../lib/chat-handler.js';
 import { handleCheck } from '../lib/check-handler.js';
 import { handleParty } from '../lib/party-handler.js';
+import { handleAgent } from '../lib/agent-handler.js';
 import { providerConfig, ProviderError } from '../lib/providers.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,7 +80,7 @@ async function serveStatic(req, res, pathname) {
 }
 
 // as únicas rotas da IA: cada uma tem o seu arquivo em api/ na Vercel
-const API_ROUTES = { '/api/chat': handleChat, '/api/check': handleCheck, '/api/party': handleParty };
+const API_ROUTES = { '/api/chat': handleChat, '/api/check': handleCheck, '/api/party': handleParty, '/api/agent': handleAgent };
 
 async function serveApi(req, res, url, handler) {
   const headers = new Headers();
