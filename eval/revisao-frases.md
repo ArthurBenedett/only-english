@@ -1,6 +1,6 @@
 # Revisão das 80 frases da avaliação
 
-**Este arquivo é para você conferir.** As frases e as correções esperadas foram escritas por uma IA (Claude), e a nota do coach depende de elas estarem certas.
+**Este arquivo é para você conferir.** As frases e as correções esperadas foram escritas por uma IA, e a nota do coach depende de elas estarem certas.
 
 Para cada linha, pergunte:
 1. A frase tem **mesmo** esse erro, e é um erro que brasileiros cometem?
