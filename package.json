@@ -13,6 +13,7 @@
     "check": "node dev/check.js",
     "test:security": "node dev/security-test.mjs",
     "test:coach": "node dev/coach-test.mjs",
+    "test:agent": "node dev/agent-test.mjs",
     "test:party": "node dev/party-test.mjs",
     "test:qr": "node dev/qr-test.mjs",
     "test:store": "node dev/store-test.mjs",
