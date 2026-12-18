@@ -54,13 +54,20 @@ function lerSalvas() {
 
 // anota tokens, tempo e o aviso de espera de cada chamada à Groq
 let medida = { tokens: 0, ms: 0, chamadas: 0, esperar: 0 };
+// quantas vezes ESTE programa bateu na Groq (para saber se foi ele que gastou a cota do dia)
+const total = { chamadas: 0, recusadas: 0 };
+process.on('exit', () => console.log(`Este programa fez ${total.chamadas} chamadas à Groq (${total.recusadas} recusadas pelo limite).`));
 const fetchDeVerdade = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
   const inicio = Date.now();
   const res = await fetchDeVerdade(url, init);
   medida.ms += Date.now() - inicio;
   medida.chamadas++;
-  if (res.status === 429) medida.esperar = Number(res.headers.get('retry-after')) || 60;
+  total.chamadas++;
+  if (res.status === 429) {
+    total.recusadas++;
+    medida.esperar = Number(res.headers.get('retry-after')) || 60;
+  }
   else medida.tokens += (await res.clone().json().catch(() => ({}))).usage?.total_tokens ?? 0;
   return res;
 };
