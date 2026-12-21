@@ -83,6 +83,25 @@ async function responder({ p, versao }) {
   return { resposta: r.resposta, usouTool: r.ferramentasUsadas.length > 0 };
 }
 
+// A Groq grátis aceita 8.000 tokens por minuto. Se o programa só reagisse ao erro 429, cada nova
+// tentativa gastaria mais um pedido e mais tokens (a primeira chamada do agente é aceita de novo)
+// e o limite estouraria em ciclo, queimando a cota do dia. Por isso ele se segura ANTES de chamar.
+const TOKENS_POR_MINUTO = 6000; // folga abaixo dos 8.000 da Groq
+const GASTO_MAXIMO = 2000;      // pior caso de uma resposta (a "sem agente" gasta ~1.500)
+const MAX_ESPERAS = 3;          // quantas vezes espera o limite do minuto antes de desistir
+const janela = [];              // { quando, tokens } do último minuto
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function esperarFolga() {
+  for (;;) {
+    const agora = Date.now();
+    while (janela.length && agora - janela[0].quando > 60_000) janela.shift();
+    const usados = janela.reduce((s, j) => s + j.tokens, 0);
+    if (usados + GASTO_MAXIMO <= TOKENS_POR_MINUTO) return;
+    await dormir(Math.max(1000, 60_000 - (agora - janela[0].quando) + 500));
+  }
+}
+
 async function rodar() {
   providerConfig(); // avisa logo se faltar a chave
   mkdirSync(dirname(SAIDAS), { recursive: true });
@@ -92,22 +111,29 @@ async function rodar() {
     const id = assinatura(tarefa);
     if (salvas.has(id)) continue;
     if (novas >= limite) break;
+    let esperas = 0;
     for (;;) {
+      await esperarFolga();
       medida = { tokens: 0, ms: 0, chamadas: 0, esperar: 0 };
       try {
         const r = await responder(tarefa);
+        janela.push({ quando: Date.now(), tokens: medida.tokens });
         appendFileSync(SAIDAS, `${JSON.stringify({ assinatura: id, id: tarefa.p.id, versao: tarefa.versao, ...r, tokens: medida.tokens, ms: medida.ms, chamadas: medida.chamadas })}\n`);
         novas++;
         console.log(`${String(tarefa.p.id).padStart(2)} ${tarefa.versao}: ${r.resposta.slice(0, 90)}`);
         break;
       } catch (err) {
         if (!(err instanceof ProviderError)) throw err;
-        if (err.kind === 'rate_limit' && medida.esperar <= 120) {
+        janela.push({ quando: Date.now(), tokens: Math.max(medida.tokens, GASTO_MAXIMO) }); // tentativa que falhou também gastou
+        if (err.kind === 'rate_limit' && medida.esperar <= 120 && ++esperas <= MAX_ESPERAS) {
           console.log(`   limite por minuto: esperando ${medida.esperar} s...`);
-          await new Promise((r) => setTimeout(r, (medida.esperar + 1) * 1000));
+          await dormir((medida.esperar + 1) * 1000);
           continue;
         }
-        console.error(`\nParei (${err.kind}): ${err.kind === 'rate_limit' ? `a cota do dia acabou por agora (a Groq pede ${Math.ceil(medida.esperar / 60)} min).` : err.detail}\nO que já saiu está salvo; rode de novo depois.`);
+        const motivo = err.kind !== 'rate_limit' ? err.detail
+          : medida.esperar > 120 ? `a cota do dia acabou por agora (a Groq pede ${Math.ceil(medida.esperar / 60)} min).`
+          : `o limite por minuto continuou recusando depois de ${MAX_ESPERAS} esperas.`;
+        console.error(`\nParei (${err.kind}): ${motivo}\nO que já saiu está salvo; rode de novo depois.`);
         return;
       }
     }
