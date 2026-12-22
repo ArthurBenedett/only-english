@@ -50,3 +50,33 @@
 {"assinatura":"132e7cf19c86","id":28,"versao":"com","resposta":"Um phrasal verb é uma combinação de um verbo com uma preposição ou advérbio que cria um novo sentido, diferente do verbo original. Por exemplo, “turn on” (ligar) ou “give up” (desistir).","usouTool":false,"tokens":504,"ms":514,"chamadas":1}
 {"assinatura":"95548e36da8e","id":29,"versao":"com","resposta":"Para o som “th” em “think”, coloque a língua levemente entre os dentes e sopre o ar; já em “this”, faça o mesmo mas vibra a voz. Pratique devagar e depois aumente a velocidade.","usouTool":false,"tokens":509,"ms":472,"chamadas":1}
 {"assinatura":"520298b3130d","id":30,"versao":"com","resposta":"Você pode dizer: “Pode me trazer a conta, por favor?”.","usouTool":false,"tokens":472,"ms":320,"chamadas":1}
+{"assinatura":"fc419cb4acec","id":1,"versao":"com","resposta":"Você já falou 30 frases.","usouTool":true,"tokens":1199,"ms":992,"chamadas":2}
+{"assinatura":"d60590a8b01e","id":2,"versao":"com","resposta":"Você acertou 11 frases.","usouTool":true,"tokens":1199,"ms":642,"chamadas":2}
+{"assinatura":"f74c0fb0f995","id":3,"versao":"com","resposta":"19 frases tiveram correção.","usouTool":true,"tokens":1198,"ms":1498,"chamadas":2}
+{"assinatura":"0e7ec677110a","id":4,"versao":"com","resposta":"Sua maior dificuldade está em concordância, com 8 erros nos exemplos mostrados.","usouTool":true,"tokens":1207,"ms":697,"chamadas":2}
+{"assinatura":"4cc1bbdb7338","id":5,"versao":"com","resposta":"Seu maior erro foi de concordância, com 8 ocorrências.","usouTool":true,"tokens":1204,"ms":886,"chamadas":2}
+{"assinatura":"b5dd44e83793","id":6,"versao":"com","resposta":"Você fez 8 erros de concordância.","usouTool":true,"tokens":1203,"ms":805,"chamadas":2}
+{"assinatura":"db9d57779a9e","id":7,"versao":"com","resposta":"Você cometeu 6 erros de preposição.","usouTool":true,"tokens":1205,"ms":852,"chamadas":2}
+{"assinatura":"279547699548","id":8,"versao":"com","resposta":"Você errou 5 vezes por tradução literal.","usouTool":true,"tokens":1204,"ms":733,"chamadas":2}
+{"assinatura":"b0bd08c3a5cc","id":9,"versao":"com","resposta":"Você cometeu 4 erros de artigo.","usouTool":true,"tokens":1204,"ms":927,"chamadas":2}
+{"assinatura":"d843277576f0","id":10,"versao":"com","resposta":"Você errou o tempo verbal 3 vezes.","usouTool":true,"tokens":1204,"ms":709,"chamadas":2}
+{"assinatura":"48358f840517","id":11,"versao":"com","resposta":"Você usou 2 falsos cognatos de forma errada.","usouTool":true,"tokens":1212,"ms":1000,"chamadas":2}
+{"assinatura":"073fb1d58aa4","id":12,"versao":"com","resposta":"Você não cometeu erros de plural.","usouTool":true,"tokens":1201,"ms":726,"chamadas":2}
+{"assinatura":"bb37d3d5e382","id":13,"versao":"com","resposta":"Você cometeu 28 erros no total.","usouTool":true,"tokens":1204,"ms":928,"chamadas":2}
+{"assinatura":"c8fea0ce03c9","id":14,"versao":"com","resposta":"O segundo tipo de erro mais frequente que você comete é preposição.","usouTool":true,"tokens":1216,"ms":722,"chamadas":2}
+{"assinatura":"1017085c06ec","id":15,"versao":"com","resposta":"O erro mais comum foi de concordância, ocorrendo 8 vezes, como em “she do not …”.","usouTool":true,"tokens":1227,"ms":803,"chamadas":2}
+{"assinatura":"94af3d13982d","id":16,"versao":"com","resposta":"Você já falou 12 frases.","usouTool":true,"tokens":1186,"ms":812,"chamadas":2}
+{"assinatura":"79806ae2fb61","id":17,"versao":"com","resposta":"Você acertou 5 frases.","usouTool":true,"tokens":1186,"ms":906,"chamadas":2}
+{"assinatura":"e322dece4bc7","id":18,"versao":"com","resposta":"Sua maior dificuldade são as preposições e os artigos, cada um com 4 erros.","usouTool":true,"tokens":1196,"ms":922,"chamadas":2}
+{"assinatura":"c6a346e02d06","id":19,"versao":"com","resposta":"Você costuma errar mais com preposição e artigo, cada um com 4 ocorrências.","usouTool":true,"tokens":1200,"ms":698,"chamadas":2}
+{"assinatura":"75f0214f5452","id":20,"versao":"com","resposta":"Você fez 4 erros de artigo.","usouTool":true,"tokens":1187,"ms":632,"chamadas":2}
+{"assinatura":"713c0a3d4561","id":21,"versao":"com","resposta":"Você errou o tempo verbal 2 vezes.","usouTool":true,"tokens":1191,"ms":940,"chamadas":2}
+{"assinatura":"d93ad7eebdf3","id":22,"versao":"com","resposta":"7 frases foram corrigidas.","usouTool":true,"tokens":1185,"ms":711,"chamadas":2}
+{"assinatura":"142f260d9bd6","id":23,"versao":"com","resposta":"“Saudade” pode ser traduzido como “longing” ou “nostalgia” em inglês.","usouTool":false,"tokens":508,"ms":508,"chamadas":1}
+{"assinatura":"222f96b6af1f","id":24,"versao":"com","resposta":"“Make” costuma indicar criação ou produção de algo (ex.: make a cake), enquanto “do” refere‑se a executar ou realizar uma ação ou tarefa (ex.: do the homework). Use “make” com substantivos que descrevem algo que nasce, e “do” com atividades ou trabalhos.","usouTool":false,"tokens":558,"ms":512,"chamadas":1}
+{"assinatura":"dbefeea60c4e","id":25,"versao":"com","resposta":"O passado de “go” é “went”.","usouTool":false,"tokens":496,"ms":308,"chamadas":1}
+{"assinatura":"f10d8e1551a1","id":26,"versao":"com","resposta":"You can say “I’m hungry.”. If you want a more informal version, you could also say “I’m starving.”.","usouTool":false,"tokens":512,"ms":395,"chamadas":1}
+{"assinatura":"a4ad5d34cac6","id":27,"versao":"com","resposta":"Bom dia! Como posso ajudar você hoje?","usouTool":false,"tokens":492,"ms":524,"chamadas":1}
+{"assinatura":"fd5a5fb98ce0","id":28,"versao":"com","resposta":"Um phrasal verb é uma combinação de um verbo com uma preposição ou advérbio que cria um novo sentido, diferente do verbo original. Por exemplo, “look up” pode significar “consultar” ou “melhorar”.","usouTool":false,"tokens":539,"ms":476,"chamadas":1}
+{"assinatura":"14595795c7af","id":29,"versao":"com","resposta":"Para o som “th” em “think”, coloque a língua levemente entre os dentes e sopre o ar; para “this”, faça o mesmo mas vibra a voz. Pratique dizendo palavras como “think”, “this”, “thanks” e “that”.","usouTool":false,"tokens":547,"ms":542,"chamadas":1}
+{"assinatura":"1b5bec217a8b","id":30,"versao":"com","resposta":"Você pode dizer: “A conta, por favor”.","usouTool":false,"tokens":508,"ms":248,"chamadas":1}

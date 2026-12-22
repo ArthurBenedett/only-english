@@ -2,6 +2,10 @@
 // Rode com: npm run test:agent
 import assert from 'node:assert/strict';
 import { historicoFala, rodarAgente, MAX_VOLTAS } from '../lib/agent.js';
+import { TIPOS } from '../coach/base.js';
+
+// contagem esperada: todos os tipos começam em zero
+const porTipo = (contados) => ({ ...Object.fromEntries(TIPOS.map((tipo) => [tipo, 0])), ...contados });
 import { historico } from './agent-exemplo.js';
 
 let total = 0;
@@ -28,7 +32,9 @@ await teste('a tool conta frases, frases sem correção e erros por tipo', () =>
   assert.equal(r.totalFrases, 4);
   assert.equal(r.semCorrecao, 1);
   assert.equal(r.comCorrecao, 3);
-  assert.deepEqual(r.errosPorTipo, { 'tradução literal': 1, 'concordância': 2 });
+  assert.deepEqual(r.errosPorTipo, porTipo({ 'tradução literal': 1, 'concordância': 2 }));
+  assert.equal(r.totalErros, 3);
+  assert.equal(r.errosPorTipo.plural, 0);
   assert.deepEqual(r.tiposMaisComuns, ['concordância']);
   assert.equal(r.vezes, 2);
 });
@@ -90,7 +96,8 @@ const { respostaCerta } = await import('../eval/agente-pontuar.js');
 await teste('gabarito: a contagem feita à mão bate com a tool', () => {
   const h1 = historicoFala(HISTORICOS.H1);
   assert.deepEqual([h1.totalFrases, h1.semCorrecao, h1.comCorrecao], [30, 11, 19]);
-  assert.deepEqual(h1.errosPorTipo, { 'concordância': 8, 'preposição': 6, 'artigo': 4, 'tradução literal': 5, 'tempo verbal': 3, 'falso cognato': 2 });
+  assert.deepEqual(h1.errosPorTipo, porTipo({ 'concordância': 8, 'preposição': 6, 'artigo': 4, 'tradução literal': 5, 'tempo verbal': 3, 'falso cognato': 2 }));
+  assert.equal(h1.totalErros, 28);
   const h2 = historicoFala(HISTORICOS.H2);
   assert.deepEqual([h2.totalFrases, h2.semCorrecao, h2.comCorrecao, h2.vezes], [12, 5, 7, 4]);
   assert.deepEqual([...h2.tiposMaisComuns].sort(), ['artigo', 'preposição']);
@@ -178,7 +185,8 @@ await teste('rota: o histórico é limpo antes de chegar na tool', async () => {
   await rota({ pergunta: 'oi', historico: [...Array(60).fill(sujo)] });
   const resumo = JSON.parse(enviados[1].messages.at(-1).content);
   assert.equal(resumo.totalFrases, 50);
-  assert.deepEqual(resumo.errosPorTipo, { outro: 50 });
+  assert.deepEqual(resumo.errosPorTipo, porTipo({ outro: 50 }));
+  assert.equal(resumo.totalErros, 50);
   assert.equal(resumo.exemplos[0].frase.length, 200);
   assert.ok(!JSON.stringify(resumo).includes('ignore'));
 });

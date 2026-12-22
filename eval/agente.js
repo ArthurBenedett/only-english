@@ -9,7 +9,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rodarAgente, INSTRUCOES, DESCRICAO_DA_TOOL } from '../lib/agent.js';
+import { rodarAgente, historicoFala, INSTRUCOES, DESCRICAO_DA_TOOL } from '../lib/agent.js';
 import { askWithTools, providerConfig, ProviderError } from '../lib/providers.js';
 import { HISTORICOS, PERGUNTAS } from './agente-dados.js';
 import { respostaCerta } from './agente-pontuar.js';
@@ -43,7 +43,8 @@ const TAREFAS = PERGUNTAS.flatMap((p) => VERSOES.filter((v) => !(p.foraDoTema &&
 
 const assinatura = ({ p, versao }) => createHash('sha256').update(JSON.stringify([
   MODELO, versao, p.pergunta, HISTORICOS[p.historico],
-  versao === 'sem' ? semTool([]) : [INSTRUCOES, DESCRICAO_DA_TOOL],
+  // no agente entra também o que a tool devolve: se ela mudar, a resposta salva não vale mais
+  versao === 'sem' ? semTool([]) : [INSTRUCOES, DESCRICAO_DA_TOOL, historicoFala(HISTORICOS[p.historico])],
 ])).digest('hex').slice(0, 12);
 
 function lerSalvas() {
@@ -164,6 +165,8 @@ function relatorio() {
 Gerado por \`eval/agente.js\` (modelo ${MODELO}, temperatura 0). Não edite à mão.
 ${linhas.length < TAREFAS.length ? `\n**INCOMPLETO: ${linhas.length} de ${TAREFAS.length} respostas.** Não use estes números ainda.\n` : ''}
 **Sem agente:** o histórico vai inteiro no prompt e o modelo conta. **Com agente:** o modelo pede a tool e o código conta.
+
+**Atenção:** a tool foi consertada depois de ver os erros da primeira rodada (faltavam o total de erros e os tipos com zero), que está em \`agente-resultados-antes.md\`. Por isso os números "com agente" daqui não são um teste limpo.
 
 | Medida | Sem agente | Com agente |
 | --- | --- | --- |
