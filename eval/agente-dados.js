@@ -76,7 +76,8 @@ export const PERGUNTAS = [
   h(11, 'H1', 'Quantos falsos cognatos eu usei errado?', { numeros: [2] }),
   h(12, 'H1', 'Quantos erros de plural eu fiz?', { numeros: [0] }),
   h(13, 'H1', 'Quantos erros eu cometi no total?', { numeros: [28] }),
-  h(14, 'H1', 'Qual é o segundo tipo de erro que eu mais faço?', { contem: [P] }),
+  // exige SÓ preposição: a conferência à mão achou uma resposta que empatava preposição com tradução literal e passava
+  h(14, 'H1', 'Qual é o segundo tipo de erro que eu mais faço?', { tipos: [P] }),
   h(15, 'H1', 'Me dá um exemplo do meu erro mais comum.', { algum: ['she go', 'brother work', 'people is', 'she cook', 'everybody know', 'he have', 'friends was', 'she do not'] }),
   h(16, 'H2', 'Quantas frases eu já falei?', { numeros: [12] }),
   h(17, 'H2', 'Quantas frases eu acertei?', { numeros: [5] }),

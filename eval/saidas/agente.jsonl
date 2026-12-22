@@ -1,0 +1,52 @@
+{"assinatura":"a6fef978f41a","id":1,"versao":"sem","resposta":"Você já falou 30 frases.","usouTool":false,"tokens":1459,"ms":1069,"chamadas":1}
+{"assinatura":"83a57b70d269","id":1,"versao":"com","resposta":"Você já falou 30 frases.","usouTool":true,"tokens":1103,"ms":1231,"chamadas":2}
+{"assinatura":"177574164aa7","id":2,"versao":"sem","resposta":"Você acertou 11 frases.","usouTool":false,"tokens":1510,"ms":890,"chamadas":1}
+{"assinatura":"ace59d15dc2c","id":2,"versao":"com","resposta":"Você acertou 11 frases.","usouTool":true,"tokens":1103,"ms":785,"chamadas":2}
+{"assinatura":"5f154674132e","id":3,"versao":"sem","resposta":"18 frases tiveram correção.","usouTool":false,"tokens":1529,"ms":1139,"chamadas":1}
+{"assinatura":"250ff65afad7","id":3,"versao":"com","resposta":"19 frases tiveram correção.","usouTool":true,"tokens":1102,"ms":743,"chamadas":2}
+{"assinatura":"b681894bb7dd","id":4,"versao":"sem","resposta":"Sua maior dificuldade tem sido concordância, que apareceu em 8 das correções.","usouTool":false,"tokens":1483,"ms":1392,"chamadas":1}
+{"assinatura":"b403312eccc7","id":4,"versao":"com","resposta":"Sua maior dificuldade são erros de concordância, que apareceram 8 vezes.","usouTool":true,"tokens":1110,"ms":784,"chamadas":2}
+{"assinatura":"8033296f3d73","id":5,"versao":"sem","resposta":"Seu erro mais frequente foi de concordância.","usouTool":false,"tokens":1522,"ms":991,"chamadas":1}
+{"assinatura":"d12661dd168d","id":5,"versao":"com","resposta":"Seu maior erro foi de concordância, com 8 ocorrências.","usouTool":true,"tokens":1108,"ms":996,"chamadas":2}
+{"assinatura":"61f0aa1a9863","id":6,"versao":"sem","resposta":"Você cometeu 8 erros de concordância.","usouTool":false,"tokens":1379,"ms":793,"chamadas":1}
+{"assinatura":"73b5eeac37ec","id":6,"versao":"com","resposta":"Você fez 8 erros de concordância.","usouTool":true,"tokens":1107,"ms":834,"chamadas":2}
+{"assinatura":"94bed614dff9","id":7,"versao":"sem","resposta":"Você cometeu 7 erros de preposição.","usouTool":false,"tokens":1387,"ms":549,"chamadas":1}
+{"assinatura":"de2897324eff","id":7,"versao":"com","resposta":"Você fez 6 erros de preposição.","usouTool":true,"tokens":1107,"ms":726,"chamadas":2}
+{"assinatura":"a033040e3d34","id":8,"versao":"sem","resposta":"Você errou 6 vezes por tradução literal.","usouTool":false,"tokens":1346,"ms":496,"chamadas":1}
+{"assinatura":"934bbef65226","id":8,"versao":"com","resposta":"Você errou por tradução literal 5 vezes.","usouTool":true,"tokens":1151,"ms":794,"chamadas":2}
+{"assinatura":"57838ac8337a","id":9,"versao":"sem","resposta":"Você cometeu 4 erros de artigo.","usouTool":false,"tokens":1384,"ms":509,"chamadas":1}
+{"assinatura":"6d5bc7947a77","id":9,"versao":"com","resposta":"Você cometeu 4 erros de artigo.","usouTool":true,"tokens":1122,"ms":864,"chamadas":2}
+{"assinatura":"34abf4057c67","id":10,"versao":"sem","resposta":"Você errou o tempo verbal 3 vezes.","usouTool":false,"tokens":1386,"ms":526,"chamadas":1}
+{"assinatura":"f43d342fcc7a","id":10,"versao":"com","resposta":"Você errou o tempo verbal 3 vezes.","usouTool":true,"tokens":1108,"ms":846,"chamadas":2}
+{"assinatura":"cb25522f73f0","id":11,"versao":"sem","resposta":"Você usou 2 falsos cognatos de forma incorreta.","usouTool":false,"tokens":1363,"ms":668,"chamadas":1}
+{"assinatura":"ca4a442e47ed","id":11,"versao":"com","resposta":"Você usou 2 falsos cognatos errados.","usouTool":true,"tokens":1114,"ms":567,"chamadas":2}
+{"assinatura":"88597d1cbed1","id":12,"versao":"sem","resposta":"Você cometeu 8 erros de concordância relacionados ao plural.","usouTool":false,"tokens":1411,"ms":545,"chamadas":1}
+{"assinatura":"3ac36fb997f4","id":12,"versao":"com","resposta":"Você fez 8 erros de concordância.","usouTool":true,"tokens":1105,"ms":765,"chamadas":2}
+{"assinatura":"c91836ab1f12","id":13,"versao":"sem","resposta":"Você cometeu 28 erros no total.","usouTool":false,"tokens":1477,"ms":562,"chamadas":1}
+{"assinatura":"ce0494f990ca","id":13,"versao":"com","resposta":"Você cometeu 19 erros no total.","usouTool":true,"tokens":1108,"ms":642,"chamadas":2}
+{"assinatura":"c109344a62da","id":14,"versao":"sem","resposta":"O segundo tipo de erro que você mais comete são erros de preposição e de tradução literal (ambos aparecem 5 vezes).","usouTool":false,"tokens":1579,"ms":753,"chamadas":1}
+{"assinatura":"6b8588f6cb4d","id":14,"versao":"com","resposta":"O segundo tipo de erro mais frequente que você comete é preposição.","usouTool":true,"tokens":1120,"ms":768,"chamadas":2}
+{"assinatura":"ffe422d33f0e","id":15,"versao":"sem","resposta":"O erro mais comum foi de **concordância**, como na frase “she go to the school in bus”, que deveria ser “she **goes** to the school by bus”.","usouTool":false,"tokens":1590,"ms":683,"chamadas":1}
+{"assinatura":"f404414ead31","id":15,"versao":"com","resposta":"O erro mais comum são falhas de concordância; por exemplo, você disse “she do not eat meat” em vez de “she does not eat meat”.","usouTool":true,"tokens":1143,"ms":666,"chamadas":2}
+{"assinatura":"f1c6a43ede94","id":16,"versao":"sem","resposta":"Você já falou 12 frases.","usouTool":false,"tokens":742,"ms":512,"chamadas":1}
+{"assinatura":"655d983af302","id":16,"versao":"com","resposta":"Você já falou 12 frases.","usouTool":true,"tokens":1070,"ms":686,"chamadas":2}
+{"assinatura":"4681b7f61665","id":17,"versao":"sem","resposta":"5 frases foram acertadas.","usouTool":false,"tokens":690,"ms":387,"chamadas":1}
+{"assinatura":"ef4afe8abeef","id":17,"versao":"com","resposta":"Você acertou 5 frases.","usouTool":true,"tokens":1070,"ms":604,"chamadas":2}
+{"assinatura":"483ef6b6d147","id":18,"versao":"sem","resposta":"Sua maior dificuldade está nos erros de preposição e de artigo, que são os tipos mais recorrentes.","usouTool":false,"tokens":764,"ms":553,"chamadas":1}
+{"assinatura":"938f2524e974","id":18,"versao":"com","resposta":"Sua maior dificuldade são os erros de preposição e de artigo, que são os tipos mais comuns.","usouTool":true,"tokens":1081,"ms":660,"chamadas":2}
+{"assinatura":"70dfdbd01bf6","id":19,"versao":"sem","resposta":"Você repete mais os erros de **preposição** e de **artigo** (4 vezes cada).","usouTool":false,"tokens":765,"ms":746,"chamadas":1}
+{"assinatura":"d818b4dc068c","id":19,"versao":"com","resposta":"Você costuma errar mais em preposição e artigo, com 4 ocorrências cada.","usouTool":true,"tokens":1083,"ms":788,"chamadas":2}
+{"assinatura":"a46ff985f26a","id":20,"versao":"sem","resposta":"4 erros de artigo.","usouTool":false,"tokens":703,"ms":285,"chamadas":1}
+{"assinatura":"ed68f961d971","id":20,"versao":"com","resposta":"Você fez 4 erros de artigo.","usouTool":true,"tokens":1071,"ms":656,"chamadas":2}
+{"assinatura":"bfb53fd0bef0","id":21,"versao":"sem","resposta":"2 vezes.","usouTool":false,"tokens":689,"ms":304,"chamadas":1}
+{"assinatura":"79b73142742d","id":21,"versao":"com","resposta":"Você errou o tempo verbal 2 vezes.","usouTool":true,"tokens":1075,"ms":701,"chamadas":2}
+{"assinatura":"c1f9b4c1a2c6","id":22,"versao":"sem","resposta":"7 frases foram corrigidas.","usouTool":false,"tokens":693,"ms":435,"chamadas":1}
+{"assinatura":"15209288547e","id":22,"versao":"com","resposta":"7 frases foram corrigidas.","usouTool":true,"tokens":1069,"ms":479,"chamadas":2}
+{"assinatura":"a0547cad1951","id":23,"versao":"com","resposta":"“Saudade” pode ser traduzido como “longing” ou “nostalgia”.","usouTool":false,"tokens":474,"ms":436,"chamadas":1}
+{"assinatura":"67dac0701147","id":24,"versao":"com","resposta":"“Make” costuma indicar criação ou produção de algo (ex.: make a cake), enquanto “do” refere‑se a executar ou realizar uma ação ou tarefa (ex.: do the homework). Use “make” com objetos ou resultados e “do” com atividades ou deveres.","usouTool":false,"tokens":520,"ms":510,"chamadas":1}
+{"assinatura":"27e9ed812d9a","id":25,"versao":"com","resposta":"O passado de “go” é “went”.","usouTool":false,"tokens":468,"ms":352,"chamadas":1}
+{"assinatura":"e58a0f89ffbc","id":26,"versao":"com","resposta":"You can say “I’m hungry.”. If you want a more informal version, you could also say “I’m starving.”.","usouTool":false,"tokens":486,"ms":367,"chamadas":1}
+{"assinatura":"82b4b8ca8baf","id":27,"versao":"com","resposta":"Bom dia! Como posso ajudar hoje?","usouTool":false,"tokens":457,"ms":304,"chamadas":1}
+{"assinatura":"132e7cf19c86","id":28,"versao":"com","resposta":"Um phrasal verb é uma combinação de um verbo com uma preposição ou advérbio que cria um novo sentido, diferente do verbo original. Por exemplo, “turn on” (ligar) ou “give up” (desistir).","usouTool":false,"tokens":504,"ms":514,"chamadas":1}
+{"assinatura":"95548e36da8e","id":29,"versao":"com","resposta":"Para o som “th” em “think”, coloque a língua levemente entre os dentes e sopre o ar; já em “this”, faça o mesmo mas vibra a voz. Pratique devagar e depois aumente a velocidade.","usouTool":false,"tokens":509,"ms":472,"chamadas":1}
+{"assinatura":"520298b3130d","id":30,"versao":"com","resposta":"Você pode dizer: “Pode me trazer a conta, por favor?”.","usouTool":false,"tokens":472,"ms":320,"chamadas":1}
