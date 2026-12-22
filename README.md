@@ -43,11 +43,44 @@ Resumo das peças:
 | Peça | Onde | Para quê |
 | --- | --- | --- |
 | Interface | `public/` | HTML, CSS e JavaScript puros (sem framework e sem build). Nada secreto aqui. |
-| Rotas | `api/` | Três funções da Vercel: `chat`, `check` (correção ao vivo) e `party` (salas). |
+| Rotas | `api/` | Quatro funções da Vercel: `chat`, `check` (correção ao vivo), `agent` (Meu desempenho) e `party` (salas). |
 | Prompt especializado | `coach/` | Regras comuns, erros típicos de brasileiros e um arquivo por nível. |
 | Servidor | `lib/` | Chamada à Groq, validação da resposta, limites de uso, salas. |
 | Avaliação | `eval/` | 80 frases de teste, o script que mede e o `resultados.md`. |
 | Testes | `dev/` | Servidor local e os testes automáticos. |
+
+## O agente "Meu desempenho"
+
+Quando o aluno pergunta sobre o próprio treino ("qual é a minha maior dificuldade?", "quantas eu acertei?"), um agente consulta o histórico de frases e erros e responde com os números reais.
+
+```mermaid
+flowchart LR
+  P["Pergunta do aluno"] --> M["Modelo"]
+  M -- "pede a tool" --> T["resumo_do_aluno<br/>(o código conta)"]
+  T -- "números prontos" --> M
+  M --> R["Resposta em português"]
+```
+
+São três peças, em [`lib/agent.js`](lib/agent.js): a **tool** (uma função que faz as contas), a **descrição** dela (para o modelo saber quando pedir) e o **loop** (no máximo 3 voltas). A ideia é simples: **quem conta é o código, não a IA**. A rota é `/api/agent`, com as mesmas proteções do chat. O histórico (até 50 frases) fica só no navegador, e no modo demonstração cada pergunta vale 2 mensagens. A Groq não aceita o modo JSON junto com tools, por isso o agente usa uma chamada separada do coach.
+
+### Medi o agente
+
+30 perguntas com gabarito contado à mão, sobre dois históricos inventados: 22 sobre o histórico e 8 fora do assunto. Comparei **sem agente** (o histórico inteiro vai no prompt e o modelo conta) com **com agente**. Mesmo modelo (`gpt-oss-120b`), temperatura 0.
+
+| Perguntas sobre o histórico | Respostas certas |
+| --- | --- |
+| Sem agente | 17/22 |
+| Com agente, primeira rodada | 20/22 |
+| Com agente, depois de consertar a tool | 22/22 |
+
+- O agente chamou a tool nas 22 perguntas sobre o histórico e não chamou nas 8 fora do assunto, nas duas rodadas.
+- Os 2 erros da primeira rodada vieram de dados que a tool não devolvia (o total de erros e os tipos com zero).
+- **Os 22/22 não são um teste limpo:** o conserto foi feito olhando essas mesmas perguntas.
+- Depois de conferir as respostas à mão, apertei o gabarito de uma pergunta que aceitava uma resposta errada da versão sem agente.
+- É pouca pergunta, uma rodada só. O agente também é um pouco mais lento (0,81 s contra 0,56 s de mediana), porque faz duas chamadas. Os tokens ficaram parecidos.
+- A qualidade das respostas fora do assunto não foi avaliada.
+
+Relatórios gerados por script: [primeira rodada](eval/agente-resultados-antes.md) e [depois do conserto](eval/agente-resultados.md).
 
 ## Decisões técnicas
 
@@ -119,6 +152,7 @@ O `.env.example` não tem chave nenhuma, e o `.env` fica fora do git. Para a ava
 npm run check          # nenhuma chave solta, .env protegido, cabeçalhos de segurança
 npm run test:security  # ataques simulados
 npm run test:coach     # a fala do aluno nunca é trocada, erros marcados certo
+npm run test:agent     # a tool, o loop e a rota do agente, com um modelo de mentira
 npm run test:eval      # frases da avaliação, conta de pontos, verificação de sobreposição
 npm run test:site      # rodapé, aviso de navegador sem voz, página "Como o coach funciona"
 npm run test:party     # uma aula inteira nas salas
@@ -138,7 +172,8 @@ npm run test:qr        # QR code
 
 ## Privacidade
 
-- **O site não guarda o que você fala nem escreve.** No chat individual o texto passa pela função, vai para a Groq para gerar a resposta e a resposta volta. Não há banco de conversas nem contas.
+- **O servidor não guarda o que você fala nem escreve no chat individual.** O texto passa pela função, vai para a Groq para gerar a resposta e a resposta volta. Não há banco de conversas nem contas.
+- **O "Meu desempenho" guarda as últimas 50 frases e correções só no seu navegador** (dá para apagar). Quando você faz uma pergunta lá, elas vão para o servidor, que manda à Groq um resumo com os números e até 3 exemplos.
 - **O áudio é transcrito pelo Chrome**, que o envia ao Google. O áudio não passa pelo meu servidor. O texto transcrito vai para a Groq. **Não diga dados pessoais.**
 - **Nas salas de aula** ficam guardados só apelidos e o texto das falas, por no máximo 6 horas (1 hora depois de a aula acabar), com um botão "Apagar tudo agora". A correção de um aluno aparece só para ele e para o professor.
 - **No modo demonstração** o endereço (IP) do visitante nunca é guardado, só uma impressão dele (HMAC), e os contadores somem em até 26 horas.
